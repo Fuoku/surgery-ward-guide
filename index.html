@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Surgery Ward Survival Guide 🏥</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root {
+  --bg:#0b1120; --card:#162032; --card2:#1e2d42; --card3:#243448;
+  --text:#e2e8f0; --muted:#7a8fa6; --border:#263347;
+  --accent:#34d399; --accent2:#10b981;
+  --danger:#f87171; --danger2:#ef4444;
+  --warn:#fbbf24; --warn2:#f59e0b;
+  --info:#60a5fa; --info2:#3b82f6;
+  --purple:#a78bfa; --pink:#f472b6; --cyan:#22d3ee;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Sarabun',sans-serif;min-height:100vh;overflow-x:hidden;font-size:14px}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:#263347;border-radius:2px}
+
+/* ── HEADER ── */
+.app-header{background:linear-gradient(135deg,#071a0e 0%,#0d3320 40%,#0b1120 100%);padding:16px 14px 14px;position:sticky;top:0;z-index:50;border-bottom:1px solid rgba(52,211,153,.18)}
+.pulse-dot{width:7px;height:7px;background:var(--accent);border-radius:50%;animation:pdot 2.2s infinite;display:inline-block;flex-shrink:0}
+@keyframes pdot{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,.5)}70%{box-shadow:0 0 0 7px rgba(52,211,153,0)}}
+
+/* ── BOTTOM NAV ── */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:100;background:rgba(11,17,32,.97);backdrop-filter:blur(16px);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:5px 0 max(5px,env(safe-area-inset-bottom))}
+.nav-btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 8px;border-radius:10px;cursor:pointer;transition:all .2s;color:var(--muted);font-size:9px;border:none;background:none;font-family:'Sarabun',sans-serif;white-space:nowrap}
+.nav-btn.active{color:var(--accent)}
+.nav-btn i{font-size:16px;transition:all .2s}
+.nav-btn.active i{filter:drop-shadow(0 0 5px var(--accent))}
+
+/* ── SECTIONS ── */
+.section{display:none;padding:10px 11px 100px;animation:fadeUp .28s ease}
+.section.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── CARDS ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:13px;margin-bottom:10px}
+.card-g{border-left:3px solid var(--accent)}
+.card-y{border-left:3px solid var(--warn)}
+.card-r{border-left:3px solid var(--danger)}
+.card-b{border-left:3px solid var(--info)}
+.card-p{border-left:3px solid var(--purple)}
+.card-c{border-left:3px solid var(--cyan)}
+.card-pk{border-left:3px solid var(--pink)}
+
+/* ── SEC TITLE ── */
+.sec-title{font-size:19px;font-weight:800;color:var(--accent);margin-bottom:3px;display:flex;align-items:center;gap:7px}
+.sec-sub{color:var(--muted);font-size:12px;margin-bottom:12px}
+
+/* ── ACCORDION ── */
+.acc-btn{width:100%;text-align:left;background:none;border:none;color:var(--text);cursor:pointer;padding:9px 0;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;font-family:'Sarabun',sans-serif;line-height:1.3}
+.acc-btn i.chev{transition:transform .28s;color:var(--muted);font-size:13px;flex-shrink:0}
+.acc-btn.open i.chev{transform:rotate(180deg);color:var(--accent)}
+.acc-body{display:none;padding-top:8px}
+.acc-body.open{display:block;animation:fadeUp .2s ease}
+
+/* ── INPUTS ── */
+.cl{font-size:12px;color:var(--muted);margin-bottom:4px;font-weight:600}
+.ci,.cs{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:9px 11px;font-size:14px;font-family:'Sarabun',sans-serif;transition:border-color .2s;outline:none;-webkit-appearance:none}
+.ci:focus,.cs:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(52,211,153,.12)}
+.ig{display:grid;gap:9px;margin-bottom:8px}
+.ig2{grid-template-columns:1fr 1fr}
+.ig3{grid-template-columns:1fr 1fr 1fr}
+
+/* ── RESULT BOXES ── */
+.rb{background:linear-gradient(135deg,rgba(52,211,153,.12),rgba(16,185,129,.05));border:1px solid rgba(52,211,153,.28);border-radius:10px;padding:11px 13px;margin-top:9px}
+.rb-r{background:linear-gradient(135deg,rgba(248,113,113,.12),rgba(239,68,68,.05));border-color:rgba(248,113,113,.28)}
+.rb-y{background:linear-gradient(135deg,rgba(251,191,36,.12),rgba(245,158,11,.05));border-color:rgba(251,191,36,.28)}
+.rb-b{background:linear-gradient(135deg,rgba(96,165,250,.12),rgba(59,130,246,.05));border-color:rgba(96,165,250,.28)}
+.rv{font-size:24px;font-weight:700;color:var(--accent);font-family:'JetBrains Mono',monospace}
+.rb-r .rv{color:var(--danger)}.rb-y .rv{color:var(--warn)}.rb-b .rv{color:var(--info)}
+.rl{font-size:11px;color:var(--muted);margin-bottom:2px}
+.rs{font-size:11px;color:var(--muted);margin-top:4px}
+
+/* ── TABLES ── */
+.mt{width:100%;border-collapse:collapse;font-size:12px}
+.mt th{background:rgba(52,211,153,.09);color:var(--accent);padding:7px 9px;text-align:left;font-weight:700;border-bottom:1px solid var(--border)}
+.mt td{padding:7px 9px;border-bottom:1px solid rgba(38,51,71,.6);vertical-align:top;line-height:1.5}
+.mt tr:last-child td{border-bottom:none}
+.mt tr:hover td{background:rgba(52,211,153,.03)}
+.mt-sm{font-size:11px}.mt-sm th{padding:6px 8px}.mt-sm td{padding:6px 8px}
+
+/* ── BADGES ── */
+.b{display:inline-flex;align-items:center;gap:3px;padding:1px 7px;border-radius:20px;font-size:10px;font-weight:700}
+.b-g{background:rgba(52,211,153,.14);color:var(--accent)}
+.b-r{background:rgba(248,113,113,.14);color:var(--danger)}
+.b-y{background:rgba(251,191,36,.14);color:var(--warn)}
+.b-b{background:rgba(96,165,250,.14);color:var(--info)}
+.b-p{background:rgba(167,139,250,.14);color:var(--purple)}
+.b-c{background:rgba(34,211,238,.14);color:var(--cyan)}
+
+/* ── CHECKBOXES ── */
+.chk{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:7px;cursor:pointer;transition:background .15s}
+.chk:hover{background:rgba(52,211,153,.05)}
+.chk input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent);cursor:pointer;flex-shrink:0}
+.cw{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);background:rgba(52,211,153,.09);padding:1px 5px;border-radius:4px;flex-shrink:0}
+
+/* ── SCORE RING ── */
+.sr{width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;border:3px solid var(--border);flex-shrink:0}
+.sr.mild{border-color:var(--accent);background:rgba(52,211,153,.07)}
+.sr.mod{border-color:var(--warn);background:rgba(251,191,36,.07)}
+.sr.sev{border-color:var(--danger);background:rgba(248,113,113,.07)}
+.srn{font-size:24px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1}
+.sr.mild .srn{color:var(--accent)}.sr.mod .srn{color:var(--warn)}.sr.sev .srn{color:var(--danger)}
+.srl{font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+
+/* ── PAIN STEPS ── */
+.ps{display:flex;align-items:flex-start;gap:9px;padding:9px;border-radius:9px;margin-bottom:7px}
+.pn{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0}
+.sc{width:2px;height:10px;background:var(--border);margin-left:12px}
+
+/* ── REF TAG ── */
+.ref{display:flex;align-items:flex-start;gap:5px;font-size:10px;color:var(--muted);margin-top:9px;padding-top:9px;border-top:1px solid var(--border);font-style:italic}
+
+/* ── ALERT BOXES ── */
+.alert{border-radius:8px;padding:9px 11px;font-size:12px;margin-top:8px}
+.alert-r{background:rgba(248,113,113,.07);border:1px solid rgba(248,113,113,.2)}
+.alert-y{background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.2)}
+.alert-g{background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.2)}
+.alert-b{background:rgba(96,165,250,.07);border:1px solid rgba(96,165,250,.2)}
+.alert-p{background:rgba(167,139,250,.07);border:1px solid rgba(167,139,250,.2)}
+
+/* ── DIVIDER ── */
+.dv{border:none;border-top:1px solid var(--border);margin:9px 0}
+
+/* ── INFO ROW ── */
+.ir{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid rgba(38,51,71,.5)}
+.ir:last-child{border-bottom:none}
+.irt{font-size:26px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--accent);min-width:48px;line-height:1;flex-shrink:0}
+.iru{font-size:10px;color:var(--muted);font-family:'JetBrains Mono'}
+
+/* ── BODY GRID ── */
+.bg2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.bp{background:var(--card2);border-radius:8px;padding:9px;text-align:center}
+.bpct{font-size:20px;font-weight:700;color:var(--accent);font-family:'JetBrains Mono',monospace}
+.bpn{font-size:11px;color:var(--muted)}
+
+/* ── TETANUS ── */
+.tg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1px;background:var(--border);border-radius:9px;overflow:hidden;font-size:11px}
+.tc{background:var(--card);padding:7px 5px;text-align:center}
+.th{background:rgba(52,211,153,.12);color:var(--accent);font-weight:700}
+.ty{color:var(--danger);font-weight:700}.tn{color:var(--accent);font-weight:700}
+
+/* ── GRADIENT SECTION HEADER ── */
+.gsec{background:linear-gradient(90deg,rgba(52,211,153,.1),transparent);border-left:2px solid var(--accent);padding:5px 9px;border-radius:0 6px 6px 0;margin-bottom:9px}
+.gsec-y{background:linear-gradient(90deg,rgba(251,191,36,.1),transparent);border-left-color:var(--warn)}
+.gsec-r{background:linear-gradient(90deg,rgba(248,113,113,.1),transparent);border-left-color:var(--danger)}
+.gsec-b{background:linear-gradient(90deg,rgba(96,165,250,.1),transparent);border-left-color:var(--info)}
+.gsec-p{background:linear-gradient(90deg,rgba(167,139,250,.1),transparent);border-left-color:var(--purple)}
+
+/* ── MONO ── */
+.mono{font-family:'JetBrains Mono',monospace}
+
+/* ── MINI GRID ── */
+.mg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mg2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.mbox{background:var(--card2);border-radius:8px;padding:9px;text-align:center}
+.mbox-val{font-size:17px;font-weight:700;font-family:'JetBrains Mono';color:var(--accent)}
+.mbox-lbl{font-size:10px;color:var(--muted);margin-top:2px}
+
+/* ── QUICK CHIPS ── */
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chip{background:var(--card2);border:1px solid var(--border);border-radius:20px;padding:3px 9px;font-size:11px;color:var(--text)}
+
+/* ── STEP LIST ── */
+.sl-item{display:flex;gap:9px;padding:8px 0;border-bottom:1px solid rgba(38,51,71,.5)}
+.sl-item:last-child{border-bottom:none}
+.sl-num{width:22px;height:22px;border-radius:50%;background:rgba(52,211,153,.15);color:var(--accent);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+
+/* ── TICKER ── */
+.ticker-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(38,51,71,.4)}
+.ticker-row:last-child{border-bottom:none}
+.ticker-key{font-size:12px;color:var(--muted)}
+.ticker-val{font-family:'JetBrains Mono';font-size:12px;color:var(--text);font-weight:600}
+
+/* ── ABCD BOX ── */
+.abx-item{padding:9px 0;border-bottom:1px solid rgba(38,51,71,.4)}
+.abx-item:last-child{border-bottom:none}
+.abx-name{font-weight:700;color:var(--accent);font-size:14px}
+.abx-dose{font-family:'JetBrains Mono';font-size:12px;color:var(--warn);margin-top:2px}
+.abx-ind{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.5}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<div class="app-header">
+  <div style="display:flex;align-items:center;justify-content:space-between">
+    <div>
+      <div style="display:flex;align-items:center;gap:7px">
+        <i class="fas fa-scalpel" style="color:var(--accent);font-size:18px"></i>
+        <span style="font-size:17px;font-weight:800;letter-spacing:-.3px">Surgery Survival Guide</span>
+        <span style="background:rgba(52,211,153,.15);color:var(--accent);font-size:9px;font-weight:700;padding:2px 6px;border-radius:10px;font-family:'JetBrains Mono'">v3.0</span>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-top:3px;display:flex;align-items:center;gap:5px">
+        <span class="pulse-dot"></span>
+        นักศึกษาแพทย์ปี 4 · Intern · Ward Round · ER · Thailand
+      </div>
+    </div>
+    <div style="text-align:right">
+      <div style="font-size:9px;color:var(--muted)">SECTIONS</div>
+      <div style="font-size:14px;font-weight:700;font-family:'JetBrains Mono';color:var(--accent)">7</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SECTION 1: SCORES & TRAUMA ══════════════ -->
+<div id="s1" class="section active">
+  <div class="sec-title"><i class="fas fa-bolt"></i> Scores & Trauma</div>
+  <div class="sec-sub">การประเมินและ Trauma Assessment</div>
+
+  <!-- GCS -->
+  <div class="card card-g">
+    <button class="acc-btn open" onclick="ta(this)"><span><i class="fas fa-brain" style="color:var(--accent);margin-right:6px"></i>Glasgow Coma Scale (GCS)</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body open">
+      <div class="ig">
+        <div><div class="cl">👁 Eye Opening (E)</div>
+          <select class="cs" id="gcs-e" onchange="calcGCS()">
+            <option value="4">4 — Spontaneous (เปิดตาเอง)</option>
+            <option value="3">3 — To Voice (เรียกแล้วเปิด)</option>
+            <option value="2">2 — To Pain (เจ็บแล้วเปิด)</option>
+            <option value="1">1 — None (ไม่เปิดเลย)</option>
+          </select></div>
+        <div><div class="cl">🗣 Verbal Response (V)</div>
+          <select class="cs" id="gcs-v" onchange="calcGCS()">
+            <option value="5">5 — Oriented (พูดได้ปกติ รู้จักวันเวลา)</option>
+            <option value="4">4 — Confused (สับสน แต่พูดเป็นประโยค)</option>
+            <option value="3">3 — Words (พูดเป็นคำๆ)</option>
+            <option value="2">2 — Sounds (ส่งเสียงไม่เป็นคำ)</option>
+            <option value="1">1 — None (ไม่มีเสียงเลย)</option>
+          </select></div>
+        <div><div class="cl">💪 Motor Response (M)</div>
+          <select class="cs" id="gcs-m" onchange="calcGCS()">
+            <option value="6">6 — Obeys Command (ทำตามคำสั่ง)</option>
+            <option value="5">5 — Localizes (ตอบสนองตรงจุด)</option>
+            <option value="4">4 — Withdraws (หดหนี)</option>
+            <option value="3">3 — Flexion (Decorticate)</option>
+            <option value="2">2 — Extension (Decerebrate)</option>
+            <option value="1">1 — None (ไม่มีการตอบสนอง)</option>
+          </select></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;margin-top:4px">
+        <div id="gcs-ring" class="sr mild"><div class="srn" id="gcs-total">15</div><div class="srl">GCS</div></div>
+        <div style="flex:1">
+          <div id="gcs-interp" style="font-weight:700;font-size:15px;color:var(--accent)">Mild Head Injury</div>
+          <div id="gcs-detail" style="font-size:12px;color:var(--muted);margin-top:3px">GCS 13–15 · Monitor closely</div>
+          <div id="gcs-intubate" style="font-size:11px;color:var(--danger);margin-top:4px;display:none"><i class="fas fa-lungs"></i> ⚠️ พิจารณา Intubation ทันที (GCS ≤ 8)</div>
+        </div>
+      </div>
+      <div class="alert alert-b" style="margin-top:10px">
+        <div style="font-weight:700;color:var(--info);margin-bottom:4px"><i class="fas fa-lightbulb"></i> AVPU Scale (ฉบับย่อสำหรับ ER)</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span class="b b-g">A = Alert</span><span class="b b-b">V = Voice</span><span class="b b-y">P = Pain</span><span class="b b-r">U = Unresponsive</span>
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-top:5px">P ≈ GCS 8 · U = ต้องการ airway management</div>
+      </div>
+      <div class="ref"><i class="fas fa-book"></i>Ref: ATLS 10th Ed. / Teasdale & Jennett, Lancet 1974 / Sabiston Ch. 9</div>
+    </div>
+  </div>
+
+  <!-- REVISED TRAUMA SCORE -->
+  <div class="card card-b">
+    <button class="acc-btn" onclick="ta(this)"><span><i class="fas fa-heart-pulse" style="color:var(--info);margin-right:6px"></i>Revised Trauma Score (RTS)</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body">
+      <div style="font-size:12px;color:var(--muted);margin-bottom:9px">ใช้ triage ผู้ป่วย trauma ในห้องฉุกเฉิน</div>
+      <div class="ig">
+        <div><div class="cl">GCS Score</div><select class="cs" id="rts-gcs" onchange="calcRTS()"><option value="4">13–15 (code 4)</option><option value="3">9–12 (code 3)</option><option value="2">6–8 (code 2)</option><option value="1">4–5 (code 1)</option><option value="0">3 (code 0)</option></select></div>
+        <div><div class="cl">Systolic BP (mmHg)</div><select class="cs" id="rts-sbp" onchange="calcRTS()"><option value="4">≥ 90 (code 4)</option><option value="3">76–89 (code 3)</option><option value="2">50–75 (code 2)</option><option value="1">1–49 (code 1)</option><option value="0">0 (code 0)</option></select></div>
+        <div><div class="cl">Respiratory Rate (/min)</div><select class="cs" id="rts-rr" onchange="calcRTS()"><option value="4">10–29 (code 4)</option><option value="3">≥ 30 (code 3)</option><option value="2">6–9 (code 2)</option><option value="1">1–5 (code 1)</option><option value="0">0 (code 0)</option></select></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div id="rts-ring" class="sr mild"><div class="srn" id="rts-score">12</div><div class="srl">RTS</div></div>
+        <div style="flex:1">
+          <div id="rts-interp" style="font-weight:700;font-size:14px;color:var(--accent)">Minor injury</div>
+          <div id="rts-detail" style="font-size:12px;color:var(--muted);margin-top:3px">RTS 12: Survival probability ~99%</div>
+        </div>
+      </div>
+      <div class="ref"><i class="fas fa-book"></i>Ref: Champion HR et al. J Trauma 1989 / ATLS 10th Ed.</div>
+    </div>
+  </div>
+
+  <!-- ALVARADO -->
+  <div class="card card-y">
+    <button class="acc-btn" onclick="ta(this)"><span><i class="fas fa-stethoscope" style="color:var(--warn);margin-right:6px"></i>Alvarado Score (Appendicitis)</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body">
+      <div style="font-size:11px;color:var(--muted);margin-bottom:8px">MANTRELS Score — เลือกรายการที่พบในผู้ป่วย</div>
+      <div class="gsec-y" style="font-size:11px;font-weight:700;color:var(--warn);margin-bottom:4px">SYMPTOMS (อาการ)</div>
+      <label class="chk"><input type="checkbox" id="alv-1" onchange="calcAlv()"><span style="flex:1">Migration of pain to RLQ (ปวดร้าวมา RLQ)</span><span class="cw">+1</span></label>
+      <label class="chk"><input type="checkbox" id="alv-2" onchange="calcAlv()"><span style="flex:1">Anorexia (เบื่ออาหาร)</span><span class="cw">+1</span></label>
+      <label class="chk"><input type="checkbox" id="alv-3" onchange="calcAlv()"><span style="flex:1">Nausea / Vomiting (คลื่นไส้/อาเจียน)</span><span class="cw">+1</span></label>
+      <div class="gsec-y" style="font-size:11px;font-weight:700;color:var(--warn);margin:8px 0 4px">SIGNS (อาการแสดง)</div>
+      <label class="chk"><input type="checkbox" id="alv-4" onchange="calcAlv()"><span style="flex:1">RLQ Tenderness (กดเจ็บ RLQ)</span><span class="cw">+2</span></label>
+      <label class="chk"><input type="checkbox" id="alv-5" onchange="calcAlv()"><span style="flex:1">Rebound Tenderness (Blumberg's sign)</span><span class="cw">+1</span></label>
+      <label class="chk"><input type="checkbox" id="alv-6" onchange="calcAlv()"><span style="flex:1">Elevated Temp > 37.3°C (ไข้)</span><span class="cw">+1</span></label>
+      <div class="gsec-y" style="font-size:11px;font-weight:700;color:var(--warn);margin:8px 0 4px">LABS (ผลเลือด)</div>
+      <label class="chk"><input type="checkbox" id="alv-7" onchange="calcAlv()"><span style="flex:1">Leukocytosis WBC > 10,000</span><span class="cw">+2</span></label>
+      <label class="chk"><input type="checkbox" id="alv-8" onchange="calcAlv()"><span style="flex:1">Shift to left (Neutrophilia > 75%)</span><span class="cw">+1</span></label>
+      <div style="display:flex;align-items:center;gap:12px;margin-top:10px">
+        <div id="alv-ring" class="sr mild"><div class="srn" id="alv-total">0</div><div class="srl">Score</div></div>
+        <div style="flex:1">
+          <div id="alv-interp" style="font-weight:700;font-size:14px;color:var(--accent)">Unlikely appendicitis</div>
+          <div id="alv-action" style="font-size:12px;color:var(--muted);margin-top:3px"></div>
+        </div>
+      </div>
+      <div class="ref"><i class="fas fa-book"></i>Ref: Alvarado A. Ann Emerg Med 1986 / ATLS 10th Ed.</div>
+    </div>
+  </div>
+
+  <!-- SHOCK CLASSIFICATION -->
+  <div class="card card-r">
+    <button class="acc-btn" onclick="ta(this)"><span><i class="fas fa-droplet-slash" style="color:var(--danger);margin-right:6px"></i>Hemorrhagic Shock Classification (ATLS)</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body">
+      <table class="mt mt-sm">
+        <thead><tr><th>Class</th><th>Blood Loss</th><th>HR</th><th>BP</th><th>RR</th><th>Urine</th><th>MS</th></tr></thead>
+        <tbody>
+          <tr><td><span class="b b-g">I</span></td><td class="mono">&lt;750ml<br>&lt;15%</td><td class="mono">&lt;100</td><td>Normal</td><td class="mono">14–20</td><td>&gt;30</td><td>Anxious</td></tr>
+          <tr><td><span class="b b-y">II</span></td><td class="mono">750–1500<br>15–30%</td><td class="mono">100–120</td><td>Normal↓</td><td class="mono">20–30</td><td>20–30</td><td>Anxious</td></tr>
+          <tr><td><span class="b b-r" style="background:rgba(251,191,36,.14);color:var(--warn)">III</span></td><td class="mono">1500–2000<br>30–40%</td><td class="mono">120–140</td><td>↓↓</td><td class="mono">30–40</td><td>5–20</td><td>Confused</td></tr>
+          <tr><td><span class="b b-r">IV</span></td><td class="mono">&gt;2000<br>&gt;40%</td><td class="mono">&gt;140</td><td>↓↓↓</td><td class="mono">&gt;35</td><td>&lt;5</td><td>Lethargic</td></tr>
+        </tbody>
+      </table>
+      <div class="alert alert-r" style="margin-top:9px">
+        <div style="color:var(--danger);font-weight:700;margin-bottom:4px">🚨 Massive Transfusion Protocol (MTP)</div>
+        <div style="color:var(--text);line-height:1.8">Activate เมื่อ: ต้องการ ≥ 10 units pRBC/24h หรือ หมดสติ + BP &lt; 90<br>
+        Ratio: <span class="mono" style="color:var(--warn)">pRBC : FFP : PLT = 1 : 1 : 1</span><br>
+        เป้าหมาย: Hb ≥ 7–8 · PLT ≥ 50,000 · Fibrinogen ≥ 1.5 g/L · pH &gt; 7.35</div>
+      </div>
+      <div class="ref"><i class="fas fa-book"></i>Ref: ATLS 10th Ed. Ch. 3 / Eastern Association for Surgery of Trauma (EAST) Guidelines</div>
+    </div>
+  </div>
+
+  <!-- RULE OF NINES -->
+  <div class="card card-r">
+    <button class="acc-btn" onclick="ta(this)"><span><i class="fas fa-fire" style="color:var(--danger);margin-right:6px"></i>Rule of Nines — Burn Assessment</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body">
+      <div style="font-size:12px;color:var(--muted);margin-bottom:10px">Adult %TBSA · Lund-Browder ใช้ในเด็ก</div>
+      <div class="bg2">
+        <div class="bp"><div class="bpct">9%</div><div class="bpn">🧠 Head & Neck</div></div>
+        <div class="bp"><div class="bpct">18%</div><div class="bpn">🫁 Anterior Trunk</div></div>
+        <div class="bp"><div class="bpct">18%</div><div class="bpn">🔙 Posterior Trunk</div></div>
+        <div class="bp"><div class="bpct">9%</div><div class="bpn">💪 Each Arm</div></div>
+        <div class="bp"><div class="bpct">18%</div><div class="bpn">🦵 Each Leg</div></div>
+        <div class="bp"><div class="bpct">1%</div><div class="bpn">🔵 Perineum</div></div>
+      </div>
+      <div class="alert alert-r" style="margin-top:10px">
+        <div style="font-weight:700;color:var(--danger);margin-bottom:5px"><i class="fas fa-tint"></i> Parkland Formula</div>
+        <div class="mono" style="font-size:14px;color:var(--text)">4 ml × BW(kg) × %TBSA (2nd+3rd degree only)</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.7">
+          ✦ ½ ใน 8 ชม. แรก (นับจากเวลาไหม้ ไม่ใช่เวลา admit)<br>
+          ✦ ½ ใน 16 ชม. ที่เหลือ<br>
+          ✦ ใช้ <strong style="color:var(--warn)">Lactated Ringer's</strong> เป็นหลัก<br>
+          ✦ เป้าหมาย Urine output: <strong style="color:var(--accent)">0.5–1 ml/kg/hr</strong> (ผู้ใหญ่)
+        </div>
+      </div>
+      <div class="alert alert-y" style="margin-top:7px">
+        <div style="font-weight:700;color:var(--warn);margin-bottom:4px">🔥 Burn Depth Classification</div>
+        <div style="font-size:11px;line-height:1.8;color:var(--text)">
+          <strong>Superficial (1st):</strong> แดง ไม่มี blister · ไม่นับ %TBSA<br>
+          <strong>Partial thickness (2nd):</strong> เจ็บมาก มี blister · นับ %TBSA<br>
+          <strong>Full thickness (3rd):</strong> ไม่เจ็บ ดำ/ขาว/น้ำตาล · ต้องผ่าตัด
+        </div>
+      </div>
+      <div class="ref"><i class="fas fa-book"></i>Ref: ATLS 10th Ed. / ABA Guidelines / Sabiston Ch. 13</div>
+    </div>
+  </div>
+
+  <!-- FAST EXAM -->
+  <div class="card card-c">
+    <button class="acc-btn" onclick="ta(this)"><span><i class="fas fa-wave-square" style="color:var(--cyan);margin-right:6px"></i>FAST Exam (Focused Assessment Sonography in Trauma)</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body">
+      <div class="mg2" style="margin-bottom:8px">
+        <div style="background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.2);border-radius:8px;padding:9px;text-align:center">
+          <div style="font-size:18px;font-weight:700;color:var(--cyan)">4</div>
+          <div style="font-size:11px;color:var(--muted)">ตำแหน่ง Standard</div>
+        </div>
+        <div style="background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.2);border-radius:8px;padding:9px;text-align:center">
+          <div style="font-size:18px;font-weight:700;color:var(--cyan)">+2</div>
+          <div style="font-size:11px;color:var(--muted)">E-FAST (Lung fields)</div>
+        </div>
+      </div>
+      <table class="mt mt-sm">
+        <thead><tr><th>View</th><th>ตำแหน่ง</th><th>มองหา</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--cyan)">Pericardial</td><td>Subxiphoid / Parasternal</td><td>Pericardial effusion, Tamponade</td></tr>
+          <tr><td style="color:var(--cyan)">Perihepatic</td><td>RUQ (Morison's pouch)</td><td>Free fluid between liver-kidney</td></tr>
+          <tr><td style="color:var(--cyan)">Perisplenic</td><td>LUQ</td><td>Free fluid near spleen</td></tr>
+          <tr><td style="color:var(--cyan)">Pelvic</td><td>Suprapubic</td><td>Free fluid in pelvis</td></tr>
+          <tr><td style="color:var(--purple)">E-FAST</td><td>Both lung bases</td><td>Pneumothorax (absent sliding)</td></tr>
+        </tbody>
+      </table>
+      <div class="alert alert-r" style="margin-top:8px;font-size:11px">
+        <strong style="color:var(--danger)">Positive FAST + Hemodynamic instability = OR ทันที</strong><br>
+        ไม่ต้องรอ CT scan
+      </div>
+      <div class="ref"><i class="fas fa-book"></i>Ref: ATLS 10th Ed. / ACEP POCUS Guidelines</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SECTION 2: FLUIDS & ELECTROLYTES ══════════════ -->
+<div id="s2" class="section">
+  <div class="sec-title"><i class="fas fa-droplet"></i> Fluids & Electrolytes</div>
+  <div class="sec-sub">สารน้ำและเกลือแร่</div>
+
+  <!-- MAINTENANCE FLUID -->
+  <div class="card card-b">
+    <button class="acc-btn open" onclick="ta(this)"><span><i class="fas fa-flask" style="color:var(--info);margin-right:6px"></i>Maintenance Fluid Calculator (Holliday-Segar)</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body open">
+      <div class="ig">
+        <div><div class="cl">น้ำหนักผู้ป่วย (kg)</div><input type="number" class="ci" id="mf-wt" placeholder="เช่น 60" min="3" max="200" oninput="calcMF()"></div>
+      </div>
+      <div id="mf-result" style="display:none">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">
+          <div class="rb"><div class="rl">Rate (ml/hr)</div><div class="rv" id="mf-hr">—</div></div>
+          <div class="rb"><div class="rl">Total/day (ml/day)</div><div class="rv" id="mf-day">—</div></div>
+        </div>
+        <div class="rs" id="mf-formula" style="font-size:11px;color:var(--muted);margin-top:6px;font-family:'JetBrains Mono'"></div>
+      </div>
+      <div class="dv"></div>
+      <table class="mt mt-sm">
+        <thead><tr><th>น้ำหนัก</th><th>อัตรา/วัน</th><th>อัตรา/ชม.</th></tr></thead>
+        <tbody>
+          <tr><td>แรก 10 kg</td><td class="mono">100 ml/kg</td><td class="mono">4 ml/kg/hr</td></tr>
+          <tr><td>11–20 kg</td><td class="mono">+ 50 ml/kg</td><td class="mono">+ 2 ml/kg/hr</td></tr>
+          <tr><td>&gt; 20 kg</td><td class="mono">+ 20 ml/kg</td><td class="mono">+ 1 ml/kg/hr</td></tr>
+        </tbody>
+      </table>
+      <div class="alert alert-b" style="margin-top:8px;font-size:11px;line-height:1.7">
+        <strong style="color:var(--info)">💡 Fluid Choice Guidelines</strong><br>
+        • <strong>Maintenance:</strong> D5W ½NSS + 20 mEq KCl (standard)<br>
+        • <strong>Replacement (Isotonic loss):</strong> NSS 0.9% หรือ LRS<br>
+        • <strong>Surgical/Trauma:</strong> LRS (balanced crystalloid)<br>
+        • <strong>Resuscitation:</strong> LRS preferred over NSS (ลด hyperchloremic acidosis)
+      </div>
+      <div class="ref"><i class="fas fa-book"></i>Ref: Holliday MA, Segar WE. Pediatrics 1957 / Harrison's 21st Ed.</div>
+    </div>
+  </div>
+
+  <!-- K+ CORRECTION -->
+  <div class="card card-y">
+    <button class="acc-btn open" onclick="ta(this)"><span><i class="fas fa-atom" style="color:var(--warn);margin-right:6px"></i>Potassium (K⁺) Correction Calculator</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body open">
+      <div class="ig">
+        <div><div class="cl">Current K⁺ (mEq/L)</div><input type="number" class="ci" id="k-cur" placeholder="เช่น 2.8" step="0.1" min="1" max="7" oninput="calcK()"></div>
+        <div><div class="cl">Target K⁺ (mEq/L)</div><input type="number" class="ci" id="k-tgt" placeholder="เช่น 4.0" step="0.1" min="1" max="7" oninput="calcK()"></div>
+        <div><div class="cl">Weight (kg)</div><input type="number" class="ci" id="k-wt" placeholder="เช่น 60" min="20" max="200" oninput="calcK()"></div>
+      </div>
+      <div id="k-result" style="display:none">
+        <div class="rb rb-y"><div class="rl">KCl ที่ต้องการ (Required KCl)</div><div class="rv" id="k-meq">—</div><div class="rs">สูตร: (Target − Current) × Weight × 0.4</div></div>
+        <div class="alert alert-y" style="margin-top:8px">
+          <div style="font-weight:700;color:var(--warn);margin-bottom:4px">⚠️ Safety Guidelines — KCl IV</div>
+          <ul style="font-size:11px;color:var(--text);padding-left:14px;line-height:1.9">
+            <li>Rate ≤ <strong>10–20 mEq/hr</strong> ใน Ward ทั่วไป</li>
+            <li>Rate ≤ <strong>40 mEq/hr</strong> เฉพาะ ICU + Cardiac monitor</li>
+            <li>ความเข้มข้นสูงสุด Peripheral: <strong>40 mEq/L</strong></li>
+            <li>ความเข้มข้นสูงสุด Central line: <strong>200 mEq/L</strong></li>
+            <li><span style="color:var(--danger);font-weight:700">❌ ห้าม IV push KCl</span> — หัวใจหยุดทันที</li>
+          </ul>
+        </div>
+      </div>
+      <div class="dv"></div>
+      <table class="mt mt-sm">
+        <thead><tr><th>K⁺ (mEq/L)</th><th>ระดับ</th><th>อาการ / การรักษา</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">3.0–3.5</td><td><span class="b b-y">Mild ↓</span></td><td>อ่อนเพลีย · Oral supplement</td></tr>
+          <tr><td class="mono">2.5–3.0</td><td><span class="b b-y">Moderate ↓</span></td><td>Weakness, cramps · IV KCl</td></tr>
+          <tr><td class="mono">&lt; 2.5</td><td><span class="b b-r">Severe ↓</span></td><td>Arrhythmia, paralysis · ICU</td></tr>
+          <tr><td class="mono">5.5–6.0</td><td><span class="b b-r">Mild ↑</span></td><td>ECG changes (peaked T) · Low K diet</td></tr>
+          <tr><td class="mono">&gt; 6.5</td><td><span class="b b-r">DANGER ↑</span></td><td>Sine wave / VF · Calcium gluconate IV</td></tr>
+        </tbody>
+      </table>
+      <div class="ref"><i class="fas fa-book"></i>Ref: Harrison's 21st Ed. / Uptodate Hypokalemia Management</div>
+    </div>
+  </div>
+
+  <!-- ELECTROLYTE REFERENCE -->
+  <div class="card card-g">
+    <button class="acc-btn" onclick="ta(this)"><span><i class="fas fa-table" style="color:var(--accent);margin-right:6px"></i>IV Fluid Composition Reference</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body">
+      <table class="mt mt-sm">
+        <thead><tr><th>Solution</th><th>Na⁺</th><th>K⁺</th><th>Cl⁻</th><th>HCO₃</th><th>Osm</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--accent)">LRS</td><td>130</td><td>4</td><td>109</td><td>28</td><td>273</td></tr>
+          <tr><td>NSS 0.9%</td><td>154</td><td>0</td><td>154</td><td>0</td><td>308</td></tr>
+          <tr><td>½NSS</td><td>77</td><td>0</td><td>77</td><td>0</td><td>154</td></tr>
+          <tr><td>D5W</td><td>0</td><td>0</td><td>0</td><td>0</td><td>252</td></tr>
+          <tr><td>D5NSS</td><td>154</td><td>0</td><td>154</td><td>0</td><td>560</td></tr>
+          <tr><td>D5½NSS</td><td>77</td><td>0</td><td>77</td><td>0</td><td>406</td></tr>
+          <tr><td>PlasmaLyte</td><td>140</td><td>5</td><td>98</td><td>27</td><td>294</td></tr>
+          <tr><td style="color:var(--info)">Plasma (ref)</td><td>135–145</td><td>3.5–5</td><td>95–105</td><td>22–26</td><td>280–295</td></tr>
+        </tbody>
+      </table>
+      <div class="ref"><i class="fas fa-book"></i>Ref: Surgical Basic Science / Harrison's 21st Ed.</div>
+    </div>
+  </div>
+
+  <!-- ACID-BASE -->
+  <div class="card card-p">
+    <button class="acc-btn" onclick="ta(this)"><span><i class="fas fa-vials" style="color:var(--purple);margin-right:6px"></i>Acid-Base Disorders — Quick Guide</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body">
+      <table class="mt mt-sm">
+        <thead><tr><th>Disorder</th><th>pH</th><th>PaCO₂</th><th>HCO₃</th><th>Compensation</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--danger)">Met. Acidosis</td><td>↓</td><td>↓ (comp)</td><td>↓↓</td><td>Kussmaul · PCO₂ = 1.5×HCO₃+8±2 (Winter's)</td></tr>
+          <tr><td style="color:var(--info)">Met. Alkalosis</td><td>↑</td><td>↑ (comp)</td><td>↑↑</td><td>PCO₂ ↑ 0.7/1↑HCO₃</td></tr>
+          <tr><td style="color:var(--warn)">Resp. Acidosis</td><td>↓</td><td>↑↑</td><td>↑ (comp)</td><td>HCO₃ +1/10↑PCO₂ (acute) / +3.5 (chronic)</td></tr>
+          <tr><td style="color:var(--accent)">Resp. Alkalosis</td><td>↑</td><td>↓↓</td><td>↓ (comp)</td><td>HCO₃ −2/10↓PCO₂ (acute) / −5 (chronic)</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:8px">
+        <div class="gsec-p" style="font-size:11px;font-weight:700;color:var(--purple);margin-bottom:5px">Anion Gap = Na − (Cl + HCO₃) · Normal: 8–12 mEq/L</div>
+        <div class="chips">
+          <span class="chip" style="border-color:rgba(248,113,113,.3);color:var(--danger)">MUDPILES: Methanol · Uremia · DKA · Propylene glycol · INH · Lactic · Ethanol · Salicylate</span>
+        </div>
+      </div>
+      <div class="ref"><i class="fas fa-book"></i>Ref: Harrison's 21st Ed. / Marino's ICU Book</div>
+    </div>
+  </div>
+
+  <!-- BLOOD TRANSFUSION -->
+  <div class="card card-r">
+    <button class="acc-btn" onclick="ta(this)"><span><i class="fas fa-droplet" style="color:var(--danger);margin-right:6px"></i>Blood Products — Quick Reference</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body">
+      <table class="mt mt-sm">
+        <thead><tr><th>Product</th><th>Volume</th><th>Indication</th><th>Expected Rise</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--danger)">pRBC</td><td>250 ml</td><td>Hb &lt; 7 (stable) / &lt; 8 (cardiac)</td><td>Hb ↑ 1 g/dL / Hct ↑ 3%</td></tr>
+          <tr><td style="color:var(--info)">FFP</td><td>200–250 ml</td><td>INR &gt; 1.5 + bleeding</td><td>Factor level ↑ ~20%</td></tr>
+          <tr><td style="color:var(--warn)">Platelet</td><td>50 ml/unit</td><td>PLT &lt; 50K (bleeding) / &lt; 10K (prophylactic)</td><td>PLT ↑ 30,000–50,000</td></tr>
+          <tr><td style="color:var(--accent)">Cryoprecipitate</td><td>15 ml/unit</td><td>Fibrinogen &lt; 1.5 g/L</td><td>Fibrinogen ↑ ~0.5 g/L (per pool)</td></tr>
+        </tbody>
+      </table>
+      <div class="alert alert-r" style="margin-top:8px;font-size:11px">
+        <strong style="color:var(--danger)">⚠️ Transfusion Reactions — 3 สำคัญ:</strong><br>
+        1. <strong>TRALI:</strong> หายใจลำบาก, hypoxia ใน 6h → Stop transfusion, O₂, ICU<br>
+        2. <strong>Acute Hemolytic:</strong> ไข้, hemoglobinuria, shock → Stop ทันที, IV fluid, Furosemide<br>
+        3. <strong>Febrile Non-Hemolytic:</strong> ไข้ &lt; 38.5 → Paracetamol, slow rate
+      </div>
+      <div class="ref"><i class="fas fa-book"></i>Ref: AABB Technical Manual / Sabiston Ch. 5</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SECTION 3: PRE/POST-OP ══════════════ -->
+<div id="s3" class="section">
+  <div class="sec-title"><i class="fas fa-clipboard-list"></i> Pre-op & Post-op</div>
+  <div class="sec-sub">การจัดการก่อนและหลังผ่าตัด</div>
+
+  <!-- NPO -->
+  <div class="card card-g">
+    <button class="acc-btn open" onclick="ta(this)"><span><i class="fas fa-utensils" style="color:var(--accent);margin-right:6px"></i>NPO / Fasting Guidelines (ASA 2023)</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body open">
+      <div class="ir"><div><div class="irt">2h</div><div class="iru">ชั่วโมง</div></div><div><div style="font-weight:600;font-size:13px">💧 Clear Liquids</div><div style="font-size:11px;color:var(--muted)">น้ำเปล่า, น้ำผลไม้ใส, ชา, กาแฟดำ (ไม่มีนม), carbonated drinks</div></div></div>
+      <div class="ir"><div><div class="irt">4h</div><div class="iru">ชั่วโมง</div></div><div><div style="font-weight:600;font-size:13px">🍼 Breast Milk</div><div style="font-size:11px;color:var(--muted)">สำหรับทารก — เฉพาะนมแม่เท่านั้น</div></div></div>
+      <div class="ir"><div><div class="irt">6h</div><div class="iru">ชั่วโมง</div></div><div><div style="font-weight:600;font-size:13px">🥛 Light Meal / Non-human Milk</div><div style="font-size:11px;color:var(--muted)">Toast+ชา, นมวัว, นมผง, infant formula</div></div></div>
+      <div class="ir"><div><div class="irt">8h</div><div class="iru">ชั่วโมง</div></div><div><div style="font-weight:600;font-size:13px">🍖 Heavy Meal</div><div style="font-size:11px;color:var(--muted)">เนื้อสัตว์, ไขมัน, อาหารทอด, ของมัน</div></div></div>
+      <div class="alert alert-r" style="margin-top:8px;font-size:11px">
+        <strong style="color:var(--danger)">High Aspiration Risk → ปรึกษาวิสัญญีแพทย์:</strong><br>
+        DM · โรคอ้วน (BMI &gt;40) · GERD · ตั้งครรภ์ · Gastroparesis · ผ่าตัด Emergency
+      </div>
+      <div class="ref"><i class="fas fa-book"></i>Ref: ASA Fasting Guidelines 2023 / Practice Advisory for Preoperative Fasting</div>
+    </div>
+  </div>
+
+  <!-- PREOP MNEMONIC -->
+  <div class="card card-b">
+    <button class="acc-btn" onclick="ta(this)"><span><i class="fas fa-list-check" style="color:var(--info);margin-right:6px"></i>Pre-op Orders: ADCA VAN DIMLS</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body">
+      <table class="mt mt-sm">
+        <thead><tr><th>Letter</th><th>Full</th><th>รายละเอียด</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--accent);font-family:'JetBrains Mono';font-weight:700">A</td><td>Allergies</td><td>บันทึก allergy ทุกชนิด พร้อม reaction</td></tr>
+          <tr><td style="color:var(--accent);font-family:'JetBrains Mono';font-weight:700">D</td><td>Diagnosis & Procedure</td><td>ระบุ diagnosis ชัดเจน + หัตถการที่จะทำ</td></tr>
+          <tr><td style="color:var(--accent);font-family:'JetBrains Mono';font-weight:700">C</td><td>Consent</td><td>เซ็น Informed Consent ครบ</td></tr>
+          <tr><td style="color:var(--accent);font-family:'JetBrains Mono';font-weight:700">A</td><td>Anesthesia type</td><td>GA / Spinal / Epidural / Local + Sedation</td></tr>
+          <tr><td style="color:var(--warn);font-family:'JetBrains Mono';font-weight:700">V</td><td>Vitals & Labs</td><td>CBC, BMP/LFT, Coag, CXR, ECG (&gt;40yr / cardiac hx)</td></tr>
+          <tr><td style="color:var(--warn);font-family:'JetBrains Mono';font-weight:700">A</td><td>Antibiotics prophylaxis</td><td>Cefazolin 1–2g IV 30–60 min before incision</td></tr>
+          <tr><td style="color:var(--warn);font-family:'JetBrains Mono';font-weight:700">N</td><td>NPO</td><td>งดน้ำงดอาหารตาม guideline</td></tr>
+          <tr><td style="color:var(--info);font-family:'JetBrains Mono';font-weight:700">D</td><td>DVT Prophylaxis</td><td>LMWH / TED stocking / IPC device</td></tr>
+          <tr><td style="color:var(--info);font-family:'JetBrains Mono';font-weight:700">I</td><td>IV Access</td><td>เปิดเส้นเลือดดำ ≥18G อย่างน้อย 2 เส้น</td></tr>
+          <tr><td style="color:var(--info);font-family:'JetBrains Mono';font-weight:700">M</td><td>Medications</td><td>หยุด: Anticoag, Metformin, ACEI, NSAID</td></tr>
+          <tr><td style="color:var(--info);font-family:'JetBrains Mono';font-weight:700">L</td><td>Lab review</td><td>ตรวจสอบผลลัพธ์ก่อน เข้า OR</td></tr>
+          <tr><td style="color:var(--info);font-family:'JetBrains Mono';font-weight:700">S</td><td>Site marking + Blood</td><td>ทำเครื่องหมาย surgical site / T&amp;C / X-match</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PERIOPERATIVE MED MANAGEMENT -->
+  <div class="card card-y">
+    <button class="acc-btn" onclick="ta(this)"><span><i class="fas fa-pills" style="color:var(--warn);margin-right:6px"></i>Perioperative Medication Management</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body">
+      <div class="gsec-r" style="font-size:11px;font-weight:700;color:var(--danger);margin-bottom:5px">❌ HOLD ก่อนผ่าตัด</div>
+      <table class="mt mt-sm">
+        <thead><tr><th>ยา</th><th>หยุดก่อน</th><th>เหตุผล</th></tr></thead>
+        <tbody>
+          <tr><td>Warfarin</td><td class="mono">5 วัน</td><td>INR ≤ 1.5 ก่อนผ่าตัด · Bridge ด้วย LMWH ถ้า high risk</td></tr>
+          <tr><td>NOAC (Apixaban, Rivaroxaban)</td><td class="mono">24–48h</td><td>Major surgery 48h / Minor 24h</td></tr>
+          <tr><td>Clopidogrel</td><td class="mono">5–7 วัน</td><td>ลด platelet aggregation</td></tr>
+          <tr><td>Aspirin</td><td class="mono">7 วัน</td><td>Major surgery เท่านั้น · minor/cardiac: ไม่หยุด</td></tr>
+          <tr><td>Metformin</td><td class="mono">24–48h</td><td>ลด lactic acidosis risk ถ้า contrast / NPO นาน</td></tr>
+          <tr><td>NSAIDs</td><td class="mono">3–5 วัน</td><td>Platelet / renal / GI risk</td></tr>
+          <tr><td>MAOIs</td><td class="mono">14 วัน</td><td>Drug interaction กับ vasopressor</td></tr>
+        </tbody>
+      </table>
+      <div class="gsec" style="font-size:11px;font-weight:700;color:var(--accent);margin:9px 0 5px">✅ CONTINUE ก่อนผ่าตัด (ให้ด้วย sip of water)</div>
+      <div class="chips">
+        <span class="chip">Beta-blockers</span><span class="chip">Statins</span><span class="chip">Anti-epileptics</span><span class="chip">Thyroid meds</span><span class="chip">Steroids (เพิ่ม stress dose)</span><span class="chip">Antihypertensives (ยกเว้น ACEI/ARB)</span>
+      </div>
+      <div class="ref"><i class="fas fa-book"></i>Ref: AHA/ACC Perioperative Guidelines 2014/2022 / Uptodate</div>
+    </div>
+  </div>
+
+  <!-- POST-OP PAIN -->
+  <div class="card card-y">
+    <button class="acc-btn" onclick="ta(this)"><span><i class="fas fa-stairs" style="color:var(--warn);margin-right:6px"></i>Post-op Pain Management (WHO Step Ladder)</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body">
+      <div class="ps" style="background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.2)">
+        <div class="pn" style="background:rgba(52,211,153,.2);color:var(--accent)">1</div>
+        <div>
+          <div style="font-weight:700;color:var(--accent)">Paracetamol (Non-opioid)</div>
+          <div style="font-size:12px;margin-top:2px">500–1000 mg PO/IV q4-6h · max 4g/day (3g ถ้า liver disease)</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">ใช้ร่วมกับทุก step · Safe, no GI/renal/platelet effects</div>
+        </div>
+      </div>
+      <div class="sc"></div>
+      <div class="ps" style="background:rgba(96,165,250,.07);border:1px solid rgba(96,165,250,.2)">
+        <div class="pn" style="background:rgba(96,165,250,.2);color:var(--info)">2</div>
+        <div>
+          <div style="font-weight:700;color:var(--info)">NSAIDs (Mild-Moderate)</div>
+          <div style="font-size:12px;margin-top:2px">Ibuprofen 400 mg PO q8h · Ketorolac 15-30 mg IV q6h (≤5 days) · Celecoxib 200 mg PO</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">ระวัง: GI bleed, renal failure, platelet, heart disease</div>
+        </div>
+      </div>
+      <div class="sc"></div>
+      <div class="ps" style="background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.2)">
+        <div class="pn" style="background:rgba(251,191,36,.2);color:var(--warn)">3</div>
+        <div>
+          <div style="font-weight:700;color:var(--warn)">Weak Opioids</div>
+          <div style="font-size:12px;margin-top:2px">Tramadol 50–100 mg PO/IV q4-6h (max 400/day) · Codeine 30-60 mg q4h</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">ระวัง: Seizure risk (Tramadol), ท้องผูก, คลื่นไส้</div>
+        </div>
+      </div>
+      <div class="sc"></div>
+      <div class="ps" style="background:rgba(248,113,113,.07);border:1px solid rgba(248,113,113,.2)">
+        <div class="pn" style="background:rgba(248,113,113,.2);color:var(--danger)">4</div>
+        <div>
+          <div style="font-weight:700;color:var(--danger)">Strong Opioids</div>
+          <div style="font-size:12px;margin-top:2px">Morphine 2.5–5 mg IV q3-4h · PCA · Epidural · Fentanyl patch</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">Monitor: RR, SpO₂, Sedation score · มี Naloxone 0.4 mg พร้อมเสมอ</div>
+        </div>
+      </div>
+      <div class="alert alert-g" style="font-size:11px;margin-top:8px">
+        <strong style="color:var(--accent)">💡 Multimodal Analgesia (Best Practice):</strong><br>
+        รวม Paracetamol + NSAIDs + Gabapentin + Regional block (nerve block/epidural) = ลด opioid requirement ≥ 40%
+      </div>
+      <div class="ref"><i class="fas fa-book"></i>Ref: WHO Analgesic Ladder / ASA Post-op Pain Guidelines 2023</div>
+    </div>
+  </div>
+
+  <!-- POST-OP COMPLICATIONS -->
+  <div class="card card-r">
+    <button class="acc-btn" onclick="ta(this)"><span><i class="fas fa-triangle-exclamation" style="color:var(--danger);margin-right:6px"></i>Post-op Complications — Must Know</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body">
+      <div class="gsec-r" style="font-size:11px;font-weight:700;color:var(--danger);margin-bottom:6px">ภาวะแทรกซ้อนที่พบบ่อยตาม TIMELINE</div>
+      <table class="mt mt-sm">
+        <thead><tr><th>เวลา</th><th>ภาวะแทรกซ้อน</th><th>การรักษาเบื้องต้น</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--accent)">0–24h</td><td>Primary hemorrhage, Airway obstruction, Hypothermia</td><td>Return to OR, Airway management, Warming blanket</td></tr>
+          <tr><td style="color:var(--warn)">24–72h</td><td>Reactionary bleed, Atelectasis, Urinary retention, Ileus</td><td>O₂+physio, Catheter, NGT+ambulate</td></tr>
+          <tr><td style="color:var(--danger)">3–7 วัน</td><td>Wound infection (SSI), DVT/PE, Pneumonia, UTI</td><td>Abx, Anticoag, Chest physio</td></tr>
+          <tr><td style="color:var(--muted)">&gt; 7 วัน</td><td>Anastomotic leak, Wound dehiscence, Fistula</td><td>CT scan, Re-op, VAC dressing</td></tr>
+        </tbody>
+      </table>
+      <div class="alert alert-y" style="margin-top:8px;font-size:11px">
+        <strong style="color:var(--warn)">Fever ใน Post-op — "5W":</strong><br>
+        <span class="mono">Wind</span> (Atelectasis/Pneumonia, 1-3d) · <span class="mono">Water</span> (UTI, 3-5d) · <span class="mono">Wound</span> (SSI, 5-7d) · <span class="mono">Walking</span> (DVT/PE, ≥5d) · <span class="mono">Wonder drugs</span> (Drug fever, any time)
+      </div>
+      <div class="ref"><i class="fas fa-book"></i>Ref: Sabiston Textbook of Surgery Ch. 11 / Bailey & Love's Surgery</div>
+    </div>
+  </div>
+
+  <!-- ENHANCED RECOVERY -->
+  <div class="card card-g">
+    <button class="acc-btn" onclick="ta(this)"><span><i class="fas fa-person-running" style="color:var(--accent);margin-right:6px"></i>ERAS (Enhanced Recovery After Surgery)</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body">
+      <div class="mg3" style="margin-bottom:9px">
+        <div class="mbox" style="border:1px solid rgba(52,211,153,.2)"><div class="mbox-val">Pre-op</div><div class="mbox-lbl">ก่อนผ่าตัด</div></div>
+        <div class="mbox" style="border:1px solid rgba(96,165,250,.2)"><div class="mbox-val" style="color:var(--info)">Intra-op</div><div class="mbox-lbl">ระหว่างผ่าตัด</div></div>
+        <div class="mbox" style="border:1px solid rgba(251,191,36,.2)"><div class="mbox-val" style="color:var(--warn)">Post-op</div><div class="mbox-lbl">หลังผ่าตัด</div></div>
+      </div>
+      <table class="mt mt-sm">
+        <thead><tr><th>Phase</th><th>ERAS Elements</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--accent)">Pre-op</td><td>Carbohydrate loading (200ml 12.5% CHO 2h before) · Counseling · Prehabilitation · Avoid prolonged fasting</td></tr>
+          <tr><td style="color:var(--info)">Intra-op</td><td>TIVA preferred · Short-acting opioids · Goal-directed fluid therapy · Normothermia · Laparoscopic approach</td></tr>
+          <tr><td style="color:var(--warn)">Post-op</td><td>Early feeding (Day 1 POD) · Early ambulation · Multimodal analgesia · Remove drains/catheters early · Antiemetics</td></tr>
+        </tbody>
+      </table>
+      <div class="ref"><i class="fas fa-book"></i>Ref: ERAS Society Guidelines 2023 / Kehlet H, Lancet 2008</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SECTION 4: DRUGS & ANESTHETICS ══════════════ -->
+<div id="s4" class="section">
+  <div class="sec-title"><i class="fas fa-syringe"></i> Drugs & Local Anesthetics</div>
+  <div class="sec-sub">ยาและยาชาเฉพาะที่</div>
+
+  <!-- LOCAL ANESTHETIC CALC -->
+  <div class="card card-g">
+    <button class="acc-btn open" onclick="ta(this)"><span><i class="fas fa-calculator" style="color:var(--accent);margin-right:6px"></i>Local Anesthetic Max Dose Calculator</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body open">
+      <div class="ig">
+        <div><div class="cl">Weight (kg)</div><input type="number" class="ci" id="la-wt" placeholder="เช่น 60" min="5" max="200" oninput="calcLA()"></div>
+        <div><div class="cl">Drug & Concentration</div>
+          <select class="cs" id="la-drug" onchange="calcLA()">
+            <option value="lid1p">Lidocaine 1% (Plain) — 4.5 mg/kg</option>
+            <option value="lid2p">Lidocaine 2% (Plain) — 4.5 mg/kg</option>
+            <option value="lid1e">Lidocaine 1% + Epi — 7 mg/kg</option>
+            <option value="lid2e">Lidocaine 2% + Epi — 7 mg/kg</option>
+            <option value="bup5p">Bupivacaine 0.5% (Plain) — 2 mg/kg</option>
+            <option value="bup5e">Bupivacaine 0.5% + Epi — 3 mg/kg</option>
+            <option value="rop5">Ropivacaine 0.5% (Plain) — 3 mg/kg</option>
+            <option value="rop75">Ropivacaine 0.75% (Plain) — 3 mg/kg</option>
+          </select>
+        </div>
+      </div>
+      <div id="la-result" style="display:none">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">
+          <div class="rb"><div class="rl">Max Dose (mg)</div><div class="rv" id="la-mg">—</div></div>
+          <div class="rb"><div class="rl">Max Volume (ml)</div><div class="rv" id="la-ml">—</div></div>
+        </div>
+        <div class="alert alert-r" style="margin-top:8px;font-size:11px">
+          <strong style="color:var(--danger)"><i class="fas fa-triangle-exclamation"></i> LAST — Local Anesthetic Systemic Toxicity</strong><br>
+          อาการ: Tinnitus → Metallic taste → Seizure → Cardiac arrest<br>
+          Treatment: <span class="mono" style="color:var(--warn)">Intralipid 20% 1.5 ml/kg IV bolus → infusion 0.25 ml/kg/min</span><br>
+          + Airway management + BLS/ACLS
+        </div>
+      </div>
+      <div class="dv"></div>
+      <table class="mt mt-sm">
+        <thead><tr><th>Drug</th><th>Plain</th><th>+Epi</th><th>Onset</th><th>Duration</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--accent)">Lidocaine</td><td>4.5 mg/kg</td><td>7 mg/kg</td><td>2–5 min</td><td>1–2h / 3–4h</td></tr>
+          <tr><td style="color:var(--warn)">Bupivacaine</td><td>2 mg/kg</td><td>3 mg/kg</td><td>5–15 min</td><td>4–8h / 8–12h</td></tr>
+          <tr><td style="color:var(--info)">Ropivacaine</td><td>3 mg/kg</td><td>—</td><td>5–15 min</td><td>4–8h</td></tr>
+          <tr><td style="color:var(--purple)">Prilocaine</td><td>6 mg/kg</td><td>8 mg/kg</td><td>2–4 min</td><td>1–2h / 2–4h</td></tr>
+        </tbody>
+      </table>
+      <div class="alert alert-r" style="font-size:11px;margin-top:7px">
+        <i class="fas fa-ban"></i> <strong style="color:var(--danger)">ห้ามใช้ Epi ใน End-arteries:</strong> นิ้ว (digit), จมูก, หู, องคชาต, ติ่งหู — ทำให้เนื้อตาย
+      </div>
+      <div class="ref"><i class="fas fa-book"></i>Ref: Miller's Anesthesia 9th Ed. / Morgan & Mikhail's Clinical Anesthesiology 7th Ed.</div>
+    </div>
+  </div>
+
+  <!-- PROPHYLACTIC ABX -->
+  <div class="card card-y">
+    <button class="acc-btn" onclick="ta(this)"><span><i class="fas fa-shield-virus" style="color:var(--warn);margin-right:6px"></i>Surgical Prophylactic Antibiotics</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body">
+      <div class="alert alert-g" style="font-size:11px;margin-bottom:9px">
+        ให้ภายใน <strong style="color:var(--accent)">30–60 นาที</strong> ก่อน incision · Re-dose ทุก <strong>2× half-life</strong> หรือทุก <strong>4h</strong> ในกรณีผ่าตัดนาน
+      </div>
+      <div class="abx-item"><div class="abx-name">Cefazolin <span class="b b-g" style="margin-left:4px">First-line</span></div><div class="abx-dose">&lt;80kg: 1g IV · &gt;80kg: 2g IV · มอบก่อน incision 30-60 min</div><div class="abx-ind">Clean & Clean-contaminated: general surgery, orthopedic, cardiac, vascular, breast, gynecologic</div></div>
+      <div class="abx-item"><div class="abx-name">Cefazolin + Metronidazole</div><div class="abx-dose">Cefazolin 2g IV + Metronidazole 500 mg IV</div><div class="abx-ind">Colorectal surgery, contaminated abdominal, Appendectomy</div></div>
+      <div class="abx-item"><div class="abx-name">Ampicillin-Sulbactam</div><div class="abx-dose">3g IV single dose</div><div class="abx-ind">GI surgery, biliary tract, Appendectomy (standard)</div></div>
+      <div class="abx-item"><div class="abx-name">Clindamycin + Gentamicin</div><div class="abx-dose">Clinda 900 mg IV + Genta 5 mg/kg IV</div><div class="abx-ind">Penicillin/Beta-lactam allergy (severe)</div></div>
+      <div class="abx-item"><div class="abx-name">Vancomycin</div><div class="abx-dose">15–20 mg/kg IV (infuse ≥ 60–90 min)</div><div class="abx-ind">MRSA risk / Cardiac surgery / Neurosurgery / Orthopedic (prosthesis)</div></div>
+      <div class="abx-item"><div class="abx-name">Cefuroxime</div><div class="abx-dose">1.5g IV</div><div class="abx-ind">Cardiac surgery, thoracic</div></div>
+      <div class="ref"><i class="fas fa-book"></i>Ref: Sanford Guide 2024 / ASHP / WHO SSI Prevention Guidelines</div>
+    </div>
+  </div>
+
+  <!-- EMERGENCY DRUGS -->
+  <div class="card card-r">
+    <button class="acc-btn" onclick="ta(this)"><span><i class="fas fa-bolt" style="color:var(--danger);margin-right:6px"></i>Emergency Drugs (Crash Cart)</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body">
+      <table class="mt mt-sm">
+        <thead><tr><th>Drug</th><th>Dose</th><th>Indication</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--danger);font-weight:700">Epinephrine (Adrenaline)</td><td class="mono">1 mg IV q3-5 min</td><td>VF/pVT/Asystole/PEA · Anaphylaxis 0.3-0.5mg IM</td></tr>
+          <tr><td style="color:var(--warn)">Atropine</td><td class="mono">0.5–1 mg IV</td><td>Symptomatic Bradycardia</td></tr>
+          <tr><td style="color:var(--info)">Amiodarone</td><td class="mono">300 mg IV bolus</td><td>VF/pVT ดื้อต่อ defibrillation</td></tr>
+          <tr><td style="color:var(--info)">Lidocaine</td><td class="mono">1–1.5 mg/kg IV</td><td>VF/pVT ถ้าไม่มี Amiodarone</td></tr>
+          <tr><td style="color:var(--accent)">Naloxone</td><td class="mono">0.4–2 mg IV/IM/IN</td><td>Opioid overdose · ให้ซ้ำทุก 2-3 min</td></tr>
+          <tr><td style="color:var(--accent)">Flumazenil</td><td class="mono">0.2 mg IV (repeat)</td><td>Benzodiazepine OD · max 1 mg total</td></tr>
+          <tr><td style="color:var(--warn)">Calcium Gluconate 10%</td><td class="mono">10 ml IV slow</td><td>Hyperkalemia (stabilize membrane), Hypocalcemia, CCB OD</td></tr>
+          <tr><td style="color:var(--purple)">Intralipid 20%</td><td class="mono">1.5 ml/kg IV bolus</td><td>Local Anesthetic Systemic Toxicity (LAST)</td></tr>
+          <tr><td style="color:var(--danger)">Succinylcholine</td><td class="mono">1.5 mg/kg IV</td><td>RSI (Rapid Sequence Intubation)</td></tr>
+          <tr><td style="color:var(--warn)">Hydrocortisone</td><td class="mono">100–200 mg IV</td><td>Anaphylaxis, Adrenal crisis, Stress dose</td></tr>
+          <tr><td style="color:var(--info)">Adenosine</td><td class="mono">6 mg IV rapid (→ 12mg)</td><td>SVT conversion</td></tr>
+          <tr><td style="color:var(--pink)">Dantrolene</td><td class="mono">2.5 mg/kg IV</td><td>Malignant Hyperthermia — ให้ทันทีที่สงสัย</td></tr>
+        </tbody>
+      </table>
+      <div class="alert alert-p" style="margin-top:8px;font-size:11px">
+        <strong style="color:var(--purple)">⚠️ Malignant Hyperthermia (MH) — Emergency!</strong><br>
+        Trigger: Succinylcholine, Halogenated agents · Signs: Masseter spasm, Hyperthermia, CO₂ ↑↑, Rigidity<br>
+        Treatment: Stop trigger → Dantrolene 2.5 mg/kg IV → Cool → Bicarb → ICU
+      </div>
+    </div>
+  </div>
+
+  <!-- INDUCTION AGENTS -->
+  <div class="card card-p">
+    <button class="acc-btn" onclick="ta(this)"><span><i class="fas fa-moon" style="color:var(--purple);margin-right:6px"></i>Anesthetic Induction Agents</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body">
+      <table class="mt mt-sm">
+        <thead><tr><th>Drug</th><th>Induction Dose</th><th>ข้อดี</th><th>ข้อเสีย/ระวัง</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--accent)">Propofol</td><td class="mono">1–2.5 mg/kg IV</td><td>ฟื้นเร็ว, antiemetic</td><td>Hypotension, pain on injection</td></tr>
+          <tr><td style="color:var(--warn)">Ketamine</td><td class="mono">1–2 mg/kg IV</td><td>Bronchodilation, maintain BP</td><td>ฝัน, ↑BP, ↑ICP/IOP</td></tr>
+          <tr><td style="color:var(--info)">Etomidate</td><td class="mono">0.3 mg/kg IV</td><td>Cardiovascular stable</td><td>Adrenal suppression, Myoclonus</td></tr>
+          <tr><td style="color:var(--danger)">Thiopental</td><td class="mono">3–6 mg/kg IV</td><td>Fast, ↓ICP</td><td>Hypotension, Porphyria CI</td></tr>
+          <tr><td style="color:var(--purple)">Midazolam</td><td class="mono">0.05–0.1 mg/kg IV</td><td>Anxiolytic, Amnesia</td><td>ช้า, ฤทธิ์สั้น</td></tr>
+        </tbody>
+      </table>
+      <div class="ref"><i class="fas fa-book"></i>Ref: Miller's Anesthesia 9th Ed. / Stoelting's Pharmacology</div>
+    </div>
+  </div>
+
+  <!-- ANTIBIOTICS REFERENCE -->
+  <div class="card card-c">
+    <button class="acc-btn" onclick="ta(this)"><span><i class="fas fa-bacteria" style="color:var(--cyan);margin-right:6px"></i>Common Surgical Infection — Antibiotic Guide</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body">
+      <table class="mt mt-sm">
+        <thead><tr><th>Infection</th><th>Common Organisms</th><th>Empirical Abx</th></tr></thead>
+        <tbody>
+          <tr><td>SSI (Superficial)</td><td>S. aureus, Strep</td><td>Dicloxacillin PO / Cephalexin</td></tr>
+          <tr><td>SSI (Deep/Organ space)</td><td>Mixed GNR + Anaerobes</td><td>Pip-Tazo 4.5g IV q8h</td></tr>
+          <tr><td>Intra-abdominal sepsis</td><td>E. coli, Klebsiella, Bacteroides</td><td>Meropenem 1g IV q8h (severe)</td></tr>
+          <tr><td>Biliary infection</td><td>E. coli, Klebsiella, Enterococcus</td><td>Amp-Sulbactam / Pip-Tazo</td></tr>
+          <tr><td>Necrotizing fasciitis</td><td>Polymicrobial / Group A Strep</td><td>Pip-Tazo + Clindamycin + <strong>SURGICAL DEBRIDEMENT ด่วน</strong></td></tr>
+          <tr><td>Diabetic foot infection</td><td>Polymicrobial (MRSA risk)</td><td>Vancomycin + Pip-Tazo</td></tr>
+          <tr><td>Lung abscess</td><td>Anaerobes, S. aureus</td><td>Amox-Clav PO / Pip-Tazo IV</td></tr>
+        </tbody>
+      </table>
+      <div class="ref"><i class="fas fa-book"></i>Ref: Sanford Guide 2024 / IDSA / Thai Infectious Disease Society</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SECTION 5: WOUND & SUTURES ══════════════ -->
+<div id="s5" class="section">
+  <div class="sec-title"><i class="fas fa-bandage"></i> Wound & Sutures</div>
+  <div class="sec-sub">การเย็บแผลและการดูแลบาดแผล</div>
+
+  <!-- SUTURE GUIDE -->
+  <div class="card card-g">
+    <button class="acc-btn open" onclick="ta(this)"><span><i class="fas fa-scissors" style="color:var(--accent);margin-right:6px"></i>Suture Material & Size Guide</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body open">
+      <table class="mt mt-sm">
+        <thead><tr><th>บริเวณ</th><th>Size</th><th>Type</th><th>Remove</th></tr></thead>
+        <tbody>
+          <tr><td>😊 Face (ใบหน้า)</td><td class="mono" style="color:var(--accent)">5-0, 6-0</td><td>Nylon / Prolene</td><td class="mono">3–5 วัน</td></tr>
+          <tr><td>🧠 Scalp (หนังศีรษะ)</td><td class="mono" style="color:var(--accent)">3-0, 4-0</td><td>Nylon / Staple</td><td class="mono">7–10 วัน</td></tr>
+          <tr><td>🦺 Trunk (ลำตัว)</td><td class="mono" style="color:var(--warn)">3-0, 4-0</td><td>Nylon / PDS</td><td class="mono">7–10 วัน</td></tr>
+          <tr><td>💪 Extremities (แขน-ขา)</td><td class="mono" style="color:var(--warn)">3-0, 4-0</td><td>Nylon</td><td class="mono">10–14 วัน</td></tr>
+          <tr><td>🦶 Foot/Sole (ฝ่าเท้า)</td><td class="mono" style="color:var(--info)">3-0</td><td>Nylon</td><td class="mono">14–21 วัน</td></tr>
+          <tr><td>🏥 Deep/Fascia</td><td class="mono" style="color:var(--info)">0, 1, 2-0</td><td>Vicryl / PDS</td><td>Absorbable</td></tr>
+          <tr><td>🫦 Oral mucosa</td><td class="mono" style="color:var(--accent)">3-0, 4-0</td><td>Vicryl / Chromic</td><td>Absorbable</td></tr>
+          <tr><td>🧬 Vascular anastomosis</td><td class="mono" style="color:var(--purple)">5-0 – 7-0</td><td>Prolene / PTFE</td><td>Non-absorbable</td></tr>
+        </tbody>
+      </table>
+      <div class="alert alert-g" style="margin-top:8px;font-size:11px;line-height:1.8">
+        <strong style="color:var(--accent)">📌 Suture Properties</strong><br>
+        <strong>Absorbable:</strong> Vicryl (3-4wk) · Monocryl (3wk) · PDS (4-6wk) · Chromic gut (10-14d)<br>
+        <strong>Non-absorbable:</strong> Nylon · Prolene · Silk · Staples → ต้องตัด
+      </div>
+      <div class="dv"></div>
+      <div style="font-size:12px;font-weight:700;margin-bottom:6px;color:var(--text)">Knot Techniques</div>
+      <table class="mt mt-sm">
+        <thead><tr><th>Technique</th><th>ใช้เมื่อ</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--accent)">Simple Interrupted</td><td>แผลทั่วไป, tension ปานกลาง, ถ้าติดเชื้อตัดออกทีละเส้น</td></tr>
+          <tr><td style="color:var(--info)">Continuous (Running)</td><td>แผลยาว, ลดเวลา, watertight (GI anastomosis)</td></tr>
+          <tr><td style="color:var(--warn)">Mattress (Vertical)</td><td>Tension สูง, evert wound edges ดี</td></tr>
+          <tr><td style="color:var(--purple)">Subcuticular</td><td>Cosmetic result ดีที่สุด, แผลหน้าอก/ท้อง</td></tr>
+          <tr><td style="color:var(--cyan)">Figure-of-8</td><td>Fascia closure, haemostasis</td></tr>
+        </tbody>
+      </table>
+      <div class="ref"><i class="fas fa-book"></i>Ref: Sabiston Ch. 4 / ACS NSQIP / Bailey & Love's Surgery</div>
+    </div>
+  </div>
+
+  <!-- TETANUS -->
+  <div class="card card-r">
+    <button class="acc-btn open" onclick="ta(this)"><span><i class="fas fa-shield-halved" style="color:var(--danger);margin-right:6px"></i>Tetanus Prophylaxis Guidelines</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body open">
+      <div class="mg2" style="margin-bottom:9px">
+        <div class="alert alert-g" style="font-size:11px"><div style="font-weight:700;color:var(--accent);margin-bottom:4px">✅ Clean Wound</div>ขอบแผลสะอาด · ไม่ปนเปื้อน · &lt; 6h · ไม่ลึก</div>
+        <div class="alert alert-r" style="font-size:11px"><div style="font-weight:700;color:var(--danger);margin-bottom:4px">⚠️ Tetanus-Prone</div>ดิน/ปุ๋ย · ลึก/ทะลุ · &gt; 6h · เนื้อตาย/บวม</div>
+      </div>
+      <div class="tg">
+        <div class="tc th">ประวัติวัคซีน</div><div class="tc th">Clean</div><div class="tc th">Tetanus-Prone</div>
+        <div class="tc" style="font-size:10px">✅ ครบ ≥3 เข็ม<br>บูสต์ &lt; 5 ปี</div><div class="tc"><span class="tn">ไม่ต้อง</span></div><div class="tc"><span class="tn">ไม่ต้อง</span></div>
+        <div class="tc" style="font-size:10px">⚠️ ครบ ≥3 เข็ม<br>บูสต์ 5–10 ปี</div><div class="tc"><span class="tn">ไม่ต้อง</span></div><div class="tc"><span class="ty">Td 1 เข็ม</span></div>
+        <div class="tc" style="font-size:10px">🔴 ครบ ≥3 เข็ม<br>บูสต์ &gt; 10 ปี</div><div class="tc"><span class="ty">Td 1 เข็ม</span></div><div class="tc"><span class="ty">Td 1 เข็ม</span></div>
+        <div class="tc" style="font-size:10px">❌ ไม่ครบ /<br>ไม่ทราบ</div><div class="tc"><span class="ty">Td Series</span></div><div class="tc"><span class="ty">Td + TIG</span></div>
+      </div>
+      <div style="margin-top:9px;font-size:12px;line-height:1.9">
+        <strong style="color:var(--accent)">Td:</strong> 0.5 ml IM deltoid · <strong style="color:var(--warn)">TIG:</strong> 250–500 IU IM (คนละตำแหน่งกับ Td)<br>
+        <strong style="color:var(--muted)">เด็ก &lt; 7 ปี:</strong> ใช้ DTaP แทน Td · TIG เด็ก = 4 IU/kg
+      </div>
+      <div class="ref"><i class="fas fa-book"></i>Ref: CDC Tetanus Guidelines 2020 / Thai Trauma Society / WHO Tetanus Position Paper</div>
+    </div>
+  </div>
+
+  <!-- WOUND CLASSIFICATION -->
+  <div class="card card-b">
+    <button class="acc-btn" onclick="ta(this)"><span><i class="fas fa-layer-group" style="color:var(--info);margin-right:6px"></i>CDC Wound Classification (SSI Risk)</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body">
+      <div style="display:grid;gap:7px">
+        <div style="padding:9px;border-radius:8px;background:rgba(52,211,153,.06);border-left:3px solid var(--accent)"><div style="font-weight:700;color:var(--accent);font-size:12px">Class I — Clean · SSI ~1–2%</div><div style="font-size:11px;color:var(--muted);margin-top:2px">ไม่ผ่านทางเดิน GI/GU/Resp · เทคนิคดี · Hernia repair, mastectomy, thyroid, vascular</div></div>
+        <div style="padding:9px;border-radius:8px;background:rgba(96,165,250,.06);border-left:3px solid var(--info)"><div style="font-weight:700;color:var(--info);font-size:12px">Class II — Clean-Contaminated · SSI ~5–10%</div><div style="font-size:11px;color:var(--muted);margin-top:2px">ผ่าน GI/GU tract แบบควบคุมได้ · Cholecystectomy, colostomy reversal, hysterectomy</div></div>
+        <div style="padding:9px;border-radius:8px;background:rgba(251,191,36,.06);border-left:3px solid var(--warn)"><div style="font-weight:700;color:var(--warn);font-size:12px">Class III — Contaminated · SSI ~15–25%</div><div style="font-size:11px;color:var(--muted);margin-top:2px">Gross spillage, acute appendicitis (non-perforated), traumatic &lt; 4h</div></div>
+        <div style="padding:9px;border-radius:8px;background:rgba(248,113,113,.06);border-left:3px solid var(--danger)"><div style="font-weight:700;color:var(--danger);font-size:12px">Class IV — Dirty/Infected · SSI &gt;40%</div><div style="font-size:11px;color:var(--muted);margin-top:2px">Purulent infection, perforated bowel, traumatic &gt; 4h → ต้องการ Antibiotics ครบ course</div></div>
+      </div>
+      <div class="ref"><i class="fas fa-book"></i>Ref: CDC NHSN / Altemeier Classification / ACS NSQIP</div>
+    </div>
+  </div>
+
+  <!-- WOUND DRESSING -->
+  <div class="card card-y">
+    <button class="acc-btn" onclick="ta(this)"><span><i class="fas fa-first-aid" style="color:var(--warn);margin-right:6px"></i>Wound Dressing — ชนิดและการใช้</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body">
+      <table class="mt mt-sm">
+        <thead><tr><th>Dressing</th><th>ใช้เมื่อ</th><th>Change</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--accent)">Simple gauze + tape</td><td>แผลสะอาด, แห้ง, ไม่ซึม</td><td>Daily หรือ PRN</td></tr>
+          <tr><td style="color:var(--info)">Wet-to-dry gauze</td><td>แผลมีสิ่งตกค้าง (debridement)</td><td>q12–24h</td></tr>
+          <tr><td style="color:var(--warn)">Hydrocolloid</td><td>แผลกดทับ stage II, dry wound</td><td>q3–7 วัน</td></tr>
+          <tr><td style="color:var(--accent)">Foam dressing</td><td>แผลซึมปานกลาง</td><td>q2–4 วัน</td></tr>
+          <tr><td style="color:var(--purple)">Alginate</td><td>แผลซึมมาก, bleeding wound</td><td>q1–3 วัน</td></tr>
+          <tr><td style="color:var(--cyan)">Silver dressing</td><td>แผลติดเชื้อ, colonized</td><td>q2–3 วัน</td></tr>
+          <tr><td style="color:var(--danger)">VAC (Negative Pressure)</td><td>แผลขนาดใหญ่, dehiscence, diabetic foot</td><td>q48–72h</td></tr>
+        </tbody>
+      </table>
+      <div class="ref"><i class="fas fa-book"></i>Ref: Wound Healing Society Guidelines / Thai Surgical Society</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SECTION 6: CRITICAL CARE ══════════════ -->
+<div id="s6" class="section">
+  <div class="sec-title"><i class="fas fa-heart-pulse"></i> Critical Care</div>
+  <div class="sec-sub">ห้อง ICU — ภาวะวิกฤต Must-Know</div>
+
+  <!-- SEPSIS -->
+  <div class="card card-r">
+    <button class="acc-btn open" onclick="ta(this)"><span><i class="fas fa-bacterium" style="color:var(--danger);margin-right:6px"></i>Sepsis / Septic Shock (Sepsis-3 Definition)</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body open">
+      <div class="mg3" style="margin-bottom:10px">
+        <div style="background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.2);border-radius:8px;padding:9px;text-align:center">
+          <div style="font-size:11px;font-weight:700;color:var(--warn)">SEPSIS</div>
+          <div style="font-size:10px;color:var(--muted);margin-top:3px">SOFA ↑ ≥ 2<br>+ Suspected infection</div>
+        </div>
+        <div style="background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.2);border-radius:8px;padding:9px;text-align:center">
+          <div style="font-size:11px;font-weight:700;color:var(--danger)">SEPTIC SHOCK</div>
+          <div style="font-size:10px;color:var(--muted);margin-top:3px">Sepsis + Vasopressor<br>+ Lactate &gt; 2 mmol/L</div>
+        </div>
+        <div style="background:rgba(167,139,250,.08);border:1px solid rgba(167,139,250,.2);border-radius:8px;padding:9px;text-align:center">
+          <div style="font-size:11px;font-weight:700;color:var(--purple)">qSOFA</div>
+          <div style="font-size:10px;color:var(--muted);margin-top:3px">RR ≥ 22 · AMS<br>SBP ≤ 100</div>
+        </div>
+      </div>
+      <div class="gsec-r" style="font-size:11px;font-weight:700;color:var(--danger);margin-bottom:7px">🚨 Sepsis Bundle — Hour-1 Bundle (Surviving Sepsis 2023)</div>
+      <div class="sl-item"><div class="sl-num">1</div><div><strong>Measure Lactate</strong> — ถ้า &gt; 2 mmol/L ให้ fluid และ re-assess ถ้า &gt; 4 mmol/L = resuscitate aggressively</div></div>
+      <div class="sl-item"><div class="sl-num">2</div><div><strong>Blood Cultures x2</strong> — เจาะก่อนให้ยาปฏิชีวนะ (ถ้าไม่ delay &gt; 45 min)</div></div>
+      <div class="sl-item"><div class="sl-num">3</div><div><strong>Broad-spectrum Antibiotics</strong> — ให้ภายใน <span style="color:var(--accent)">1 ชั่วโมง</span> หลัง recognize sepsis</div></div>
+      <div class="sl-item"><div class="sl-num">4</div><div><strong>IV Fluids 30 ml/kg LRS/NSS</strong> — ใน 3 ชั่วโมงแรก (hypoperfusion/hypotension)</div></div>
+      <div class="sl-item"><div class="sl-num">5</div><div><strong>Vasopressors ถ้า MAP &lt; 65 mmHg</strong> — Norepinephrine first-line · เป้าหมาย MAP ≥ 65</div></div>
+      <div class="alert alert-b" style="font-size:11px;margin-top:8px">
+        <strong style="color:var(--info)">Vasopressor Choice:</strong><br>
+        1st: <span class="b b-g">Norepinephrine 0.01–3 mcg/kg/min</span><br>
+        2nd: Vasopressin 0.03 units/min (ไม่ titrate)<br>
+        3rd: Epinephrine / Phenylephrine<br>
+        Dopamine: ใช้ได้ แต่ arrhythmia สูงกว่า
+      </div>
+      <div class="ref"><i class="fas fa-book"></i>Ref: Surviving Sepsis Campaign 2021 / Singer M et al. JAMA 2016 (Sepsis-3)</div>
+    </div>
+  </div>
+
+  <!-- ACLS / CPR -->
+  <div class="card card-r">
+    <button class="acc-btn" onclick="ta(this)"><span><i class="fas fa-person-falling" style="color:var(--danger);margin-right:6px"></i>ACLS — Cardiac Arrest Algorithm</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body">
+      <div class="mg2" style="margin-bottom:8px">
+        <div style="background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.2);border-radius:8px;padding:9px;text-align:center">
+          <div style="font-size:12px;font-weight:700;color:var(--danger)">SHOCKABLE</div>
+          <div style="font-size:11px;margin-top:3px">VF / pulseless VT</div>
+          <div style="font-size:10px;color:var(--muted);margin-top:2px">→ Defibrillate ทันที</div>
+        </div>
+        <div style="background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.2);border-radius:8px;padding:9px;text-align:center">
+          <div style="font-size:12px;font-weight:700;color:var(--warn)">NON-SHOCKABLE</div>
+          <div style="font-size:11px;margin-top:3px">Asystole / PEA</div>
+          <div style="font-size:10px;color:var(--muted);margin-top:2px">→ CPR + Epi ทันที</div>
+        </div>
+      </div>
+      <table class="mt mt-sm">
+        <thead><tr><th>Step</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td class="mono" style="color:var(--danger)">C</td><td>Chest compression ≥ 100/min, depth 2–2.4" (5–6 cm) · full recoil</td></tr>
+          <tr><td class="mono" style="color:var(--warn)">A</td><td>Airway — Head-tilt/chin-lift · BVM · Intubation (ไม่หยุด CPR &gt; 10 sec)</td></tr>
+          <tr><td class="mono" style="color:var(--info)">B</td><td>Breathing — 1 breath / 6 sec (10 breaths/min) หลัง intubate · ไม่ hyperventilate</td></tr>
+          <tr><td class="mono" style="color:var(--accent)">D</td><td>Defibrillate (VF/pVT): 200J biphasic ทันที · ซ้ำ q2 min · Epi 1 mg IV q3-5 min</td></tr>
+        </tbody>
+      </table>
+      <div class="alert alert-y" style="margin-top:8px;font-size:11px">
+        <strong style="color:var(--warn)">H's &amp; T's — สาเหตุ Reversible ของ Cardiac Arrest:</strong><br>
+        <strong>H:</strong> Hypovolemia · Hypoxia · Hydrogen ion (Acidosis) · Hypo/Hyperkalemia · Hypothermia<br>
+        <strong>T:</strong> Tension pneumo · Tamponade · Toxins · Thrombosis (PE/MI)
+      </div>
+      <div class="ref"><i class="fas fa-book"></i>Ref: AHA ACLS Guidelines 2023 / ERC 2021</div>
+    </div>
+  </div>
+
+  <!-- VENTILATOR -->
+  <div class="card card-b">
+    <button class="acc-btn" onclick="ta(this)"><span><i class="fas fa-lungs" style="color:var(--info);margin-right:6px"></i>Mechanical Ventilator — Initial Settings</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body">
+      <div class="ig">
+        <div><div class="cl">Weight (kg) — Ideal Body Weight</div><input type="number" class="ci" id="vent-wt" placeholder="เช่น 60" oninput="calcVent()"></div>
+      </div>
+      <div id="vent-result" style="display:none">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:7px">
+          <div class="rb rb-b"><div class="rl">Tidal Volume (TV)</div><div class="rv" id="vent-tv">—</div><div class="rs">6–8 ml/kg IBW</div></div>
+          <div class="rb rb-b"><div class="rl">Minute Vent. (MV)</div><div class="rv" id="vent-mv">—</div><div class="rs">RR=12, TV×RR</div></div>
+        </div>
+      </div>
+      <table class="mt mt-sm">
+        <thead><tr><th>Parameter</th><th>Initial Setting</th><th>เป้าหมาย</th></tr></thead>
+        <tbody>
+          <tr><td>Mode</td><td>AC (Volume) / SIMV</td><td>ตาม clinical picture</td></tr>
+          <tr><td>Tidal Volume (TV)</td><td class="mono">6–8 ml/kg IBW</td><td>Lung-protective &lt; 8 ml/kg</td></tr>
+          <tr><td>RR (Respiratory Rate)</td><td class="mono">12–14 /min</td><td>PaCO₂ 35–45 mmHg</td></tr>
+          <tr><td>FiO₂</td><td class="mono">Start 100% → wean</td><td>SpO₂ ≥ 94% / PaO₂ ≥ 60</td></tr>
+          <tr><td>PEEP</td><td class="mono">5 cmH₂O</td><td>ARDS: 8–15 cmH₂O</td></tr>
+          <tr><td>Plateau Pressure</td><td>—</td><td>≤ 30 cmH₂O</td></tr>
+          <tr><td>I:E Ratio</td><td class="mono">1:2</td><td>COPD: 1:3–1:4</td></tr>
+        </tbody>
+      </table>
+      <div class="alert alert-r" style="font-size:11px;margin-top:8px">
+        <strong style="color:var(--danger)">ARDS Berlin Criteria</strong><br>
+        Mild: PaO₂/FiO₂ 200–300 · Moderate: 100–200 · Severe &lt; 100<br>
+        Management: Low TV (6 ml/kg) · High PEEP · Prone positioning (severe ARDS) · Neuromuscular blockade
+      </div>
+      <div class="ref"><i class="fas fa-book"></i>Ref: ARDSNET protocol / Marino's ICU Book 4th Ed. / UpToDate</div>
+    </div>
+  </div>
+
+  <!-- SCORING ICU -->
+  <div class="card card-p">
+    <button class="acc-btn" onclick="ta(this)"><span><i class="fas fa-chart-line" style="color:var(--purple);margin-right:6px"></i>ICU Severity Scores — Quick Reference</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body">
+      <table class="mt mt-sm">
+        <thead><tr><th>Score</th><th>Components</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--purple)">SOFA</td><td>PaO₂/FiO₂ · Platelets · Bilirubin · MAP · GCS · Creatinine</td><td>Organ dysfunction · Sepsis-3 ≥2</td></tr>
+          <tr><td style="color:var(--warn)">APACHE II</td><td>12 variables + Age + Chronic health</td><td>ICU mortality prediction</td></tr>
+          <tr><td style="color:var(--info)">SAPS II</td><td>17 variables</td><td>ICU mortality (Europe)</td></tr>
+          <tr><td style="color:var(--accent)">MEWS/NEWS</td><td>HR, RR, SBP, Temp, SpO₂, AVPU</td><td>Ward deterioration detection</td></tr>
+          <tr><td style="color:var(--cyan)">Ranson's</td><td>5 on admission + 5 at 48h</td><td>Acute pancreatitis severity</td></tr>
+        </tbody>
+      </table>
+      <div class="alert alert-p" style="font-size:11px;margin-top:8px">
+        <strong style="color:var(--purple)">NEWS2 (National Early Warning Score 2) — ใช้ใน Ward:</strong><br>
+        Score 0–4 = ตรวจ q12h · Score 5–6 = ตรวจ q1h + แจ้งแพทย์ · Score ≥7 = ICU consultation ทันที
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMON DRAINS -->
+  <div class="card card-c">
+    <button class="acc-btn" onclick="ta(this)"><span><i class="fas fa-pipe" style="color:var(--cyan);margin-right:6px"></i>Surgical Drains — Types & Management</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body">
+      <table class="mt mt-sm">
+        <thead><tr><th>Drain</th><th>Type</th><th>Used For</th><th>Remove When</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--accent)">JP Drain (Jackson-Pratt)</td><td>Active closed</td><td>Abdominal/pelvic surgery</td><td>&lt; 30–50 ml/day, non-bilious</td></tr>
+          <tr><td style="color:var(--info)">Blake Drain</td><td>Active closed</td><td>Chest, liver, pancreas</td><td>&lt; 50 ml/day</td></tr>
+          <tr><td style="color:var(--warn)">Penrose Drain</td><td>Passive open</td><td>Abscess, contaminated</td><td>Drainage resolves</td></tr>
+          <tr><td style="color:var(--danger)">Chest Tube (ICD)</td><td>Water seal</td><td>Pneumo/hemothorax, pleural effusion</td><td>ไม่มี air leak, &lt; 200 ml/day</td></tr>
+          <tr><td style="color:var(--purple)">T-Tube</td><td>Passive</td><td>Common bile duct repair</td><td>Cholangiogram สัปดาห์ที่ 2–3</td></tr>
+          <tr><td style="color:var(--cyan)">NGT (Ryle's tube)</td><td>Passive</td><td>Decompression, feeding</td><td>Bowel sounds return, Flatus</td></tr>
+        </tbody>
+      </table>
+      <div class="alert alert-r" style="font-size:11px;margin-top:8px">
+        <strong style="color:var(--danger)">⚠️ Chest Tube — เมื่อไหร่ต้อง Re-explore:</strong><br>
+        Initial output &gt; 1500 ml · Rate &gt; 200–300 ml/hr · Persistent hemothorax
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SECTION 7: QUICK REF ══════════════ -->
+<div id="s7" class="section">
+  <div class="sec-title"><i class="fas fa-bolt"></i> Quick Reference</div>
+  <div class="sec-sub">ตารางอ้างอิงด่วนสำหรับ Ward Round</div>
+
+  <!-- NORMAL VALUES -->
+  <div class="card card-g">
+    <button class="acc-btn open" onclick="ta(this)"><span><i class="fas fa-list" style="color:var(--accent);margin-right:6px"></i>Normal Lab Values — Surgical Reference</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body open">
+      <div class="mg2">
+        <div>
+          <div class="gsec" style="font-size:11px;font-weight:700;color:var(--accent);margin-bottom:5px">CBC</div>
+          <div class="ticker-row"><span class="ticker-key">Hb (Male)</span><span class="ticker-val mono">13.5–17.5 g/dL</span></div>
+          <div class="ticker-row"><span class="ticker-key">Hb (Female)</span><span class="ticker-val mono">12–16 g/dL</span></div>
+          <div class="ticker-row"><span class="ticker-key">Hct (Male)</span><span class="ticker-val mono">39–51%</span></div>
+          <div class="ticker-row"><span class="ticker-key">WBC</span><span class="ticker-val mono">4,500–11,000</span></div>
+          <div class="ticker-row"><span class="ticker-key">Platelets</span><span class="ticker-val mono">150,000–400,000</span></div>
+        </div>
+        <div>
+          <div class="gsec-b" style="font-size:11px;font-weight:700;color:var(--info);margin-bottom:5px">BMP</div>
+          <div class="ticker-row"><span class="ticker-key">Na⁺</span><span class="ticker-val mono">135–145</span></div>
+          <div class="ticker-row"><span class="ticker-key">K⁺</span><span class="ticker-val mono">3.5–5.0</span></div>
+          <div class="ticker-row"><span class="ticker-key">Cl⁻</span><span class="ticker-val mono">96–106</span></div>
+          <div class="ticker-row"><span class="ticker-key">CO₂ (bicarb)</span><span class="ticker-val mono">22–29</span></div>
+          <div class="ticker-row"><span class="ticker-key">Glucose</span><span class="ticker-val mono">70–99 mg/dL</span></div>
+          <div class="ticker-row"><span class="ticker-key">BUN</span><span class="ticker-val mono">7–25 mg/dL</span></div>
+          <div class="ticker-row"><span class="ticker-key">Creatinine</span><span class="ticker-val mono">0.6–1.2 mg/dL</span></div>
+        </div>
+      </div>
+      <div class="dv"></div>
+      <div class="mg2">
+        <div>
+          <div class="gsec-y" style="font-size:11px;font-weight:700;color:var(--warn);margin-bottom:5px">LFT / Enzymes</div>
+          <div class="ticker-row"><span class="ticker-key">ALT (SGPT)</span><span class="ticker-val mono">7–56 U/L</span></div>
+          <div class="ticker-row"><span class="ticker-key">AST (SGOT)</span><span class="ticker-val mono">10–40 U/L</span></div>
+          <div class="ticker-row"><span class="ticker-key">Alkaline Phos</span><span class="ticker-val mono">44–147 U/L</span></div>
+          <div class="ticker-row"><span class="ticker-key">Total Bilirubin</span><span class="ticker-val mono">0.1–1.2 mg/dL</span></div>
+          <div class="ticker-row"><span class="ticker-key">Amylase</span><span class="ticker-val mono">25–125 U/L</span></div>
+          <div class="ticker-row"><span class="ticker-key">Lipase</span><span class="ticker-val mono">10–140 U/L</span></div>
+        </div>
+        <div>
+          <div class="gsec-r" style="font-size:11px;font-weight:700;color:var(--danger);margin-bottom:5px">Coag / ABG</div>
+          <div class="ticker-row"><span class="ticker-key">PT</span><span class="ticker-val mono">11–13.5 sec</span></div>
+          <div class="ticker-row"><span class="ticker-key">INR</span><span class="ticker-val mono">0.8–1.2</span></div>
+          <div class="ticker-row"><span class="ticker-key">aPTT</span><span class="ticker-val mono">25–35 sec</span></div>
+          <div class="ticker-row"><span class="ticker-key">pH (arterial)</span><span class="ticker-val mono">7.35–7.45</span></div>
+          <div class="ticker-row"><span class="ticker-key">PaO₂</span><span class="ticker-val mono">80–100 mmHg</span></div>
+          <div class="ticker-row"><span class="ticker-key">PaCO₂</span><span class="ticker-val mono">35–45 mmHg</span></div>
+          <div class="ticker-row"><span class="ticker-key">HCO₃</span><span class="ticker-val mono">22–26 mEq/L</span></div>
+          <div class="ticker-row"><span class="ticker-key">Lactate</span><span class="ticker-val mono">&lt; 2.0 mmol/L</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VITAL SIGNS -->
+  <div class="card card-b">
+    <button class="acc-btn" onclick="ta(this)"><span><i class="fas fa-heartbeat" style="color:var(--info);margin-right:6px"></i>Vital Signs — Normal Ranges & Concerns</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body">
+      <table class="mt mt-sm">
+        <thead><tr><th>Parameter</th><th>Normal</th><th>Concern ↓</th><th>Concern ↑</th></tr></thead>
+        <tbody>
+          <tr><td>HR (bpm)</td><td class="mono">60–100</td><td class="mono" style="color:var(--danger)">&lt; 50</td><td class="mono" style="color:var(--danger)">&gt; 120</td></tr>
+          <tr><td>SBP (mmHg)</td><td class="mono">100–140</td><td class="mono" style="color:var(--danger)">&lt; 90</td><td class="mono" style="color:var(--danger)">&gt; 180</td></tr>
+          <tr><td>RR (/min)</td><td class="mono">12–20</td><td class="mono" style="color:var(--danger)">&lt; 10</td><td class="mono" style="color:var(--danger)">&gt; 25</td></tr>
+          <tr><td>SpO₂ (%)</td><td class="mono">≥ 95%</td><td class="mono" style="color:var(--danger)">&lt; 90%</td><td>—</td></tr>
+          <tr><td>Temp (°C)</td><td class="mono">36.1–37.2</td><td class="mono" style="color:var(--info)">&lt; 35 (Hypothermia)</td><td class="mono" style="color:var(--danger)">&gt; 38.3 (Fever)</td></tr>
+          <tr><td>MAP (mmHg)</td><td class="mono">70–100</td><td class="mono" style="color:var(--danger)">&lt; 65 (shock)</td><td class="mono" style="color:var(--danger)">&gt; 110</td></tr>
+          <tr><td>Urine (ml/hr)</td><td class="mono">0.5–1 ml/kg/hr</td><td class="mono" style="color:var(--danger)">&lt; 0.5 ml/kg/hr</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <div class="alert alert-g" style="margin-top:8px;font-size:11px">
+        MAP = (SBP + 2×DBP) / 3 · <span class="mono" style="color:var(--accent)">MAP = DBP + (SBP-DBP)/3</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRUG INFUSION RATES -->
+  <div class="card card-p">
+    <button class="acc-btn" onclick="ta(this)"><span><i class="fas fa-gauge" style="color:var(--purple);margin-right:6px"></i>Common ICU Drip Calculator</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body">
+      <div class="ig">
+        <div><div class="cl">Weight (kg)</div><input type="number" class="ci" id="drip-wt" placeholder="เช่น 70" min="20" max="200" oninput="calcDrip()"></div>
+      </div>
+      <div id="drip-result" style="display:none">
+        <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:7px">อัตราการให้ยา (standard concentration)</div>
+        <table class="mt mt-sm" id="drip-table"></table>
+      </div>
+      <div class="dv"></div>
+      <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:6px">Standard Drug Concentrations (ICU)</div>
+      <table class="mt mt-sm">
+        <thead><tr><th>Drug</th><th>Std Concentration</th><th>Dose Range</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--danger)">Norepinephrine</td><td class="mono">4 mg/50 ml (NSS)</td><td>0.01–3 mcg/kg/min</td></tr>
+          <tr><td style="color:var(--warn)">Dopamine</td><td class="mono">400 mg/250 ml</td><td>2–20 mcg/kg/min</td></tr>
+          <tr><td style="color:var(--info)">Dobutamine</td><td class="mono">250 mg/50 ml</td><td>2.5–20 mcg/kg/min</td></tr>
+          <tr><td style="color:var(--accent)">Nitroglycerin</td><td class="mono">50 mg/50 ml</td><td>5–200 mcg/min</td></tr>
+          <tr><td style="color:var(--purple)">Heparin</td><td class="mono">25,000 IU/500 ml</td><td>Per nomogram</td></tr>
+          <tr><td style="color:var(--cyan)">Propofol</td><td class="mono">10 mg/ml (1% ready)</td><td>0.5–4 mg/kg/hr (sedation)</td></tr>
+          <tr><td style="color:var(--pink)">Midazolam</td><td class="mono">50 mg/50 ml</td><td>0.02–0.1 mg/kg/hr</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- DVT PROPHYLAXIS -->
+  <div class="card card-y">
+    <button class="acc-btn" onclick="ta(this)"><span><i class="fas fa-socks" style="color:var(--warn);margin-right:6px"></i>DVT Prophylaxis — Surgical Patients</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body">
+      <div class="mg2" style="margin-bottom:8px">
+        <div style="background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.2);border-radius:8px;padding:9px;font-size:11px">
+          <div style="font-weight:700;color:var(--accent);margin-bottom:4px">Low Risk</div>
+          Minor surgery · ambulatory · &lt; 40 yr<br>
+          → Early ambulation
+        </div>
+        <div style="background:rgba(248,113,113,.07);border:1px solid rgba(248,113,113,.2);border-radius:8px;padding:9px;font-size:11px">
+          <div style="font-weight:700;color:var(--danger);margin-bottom:4px">High Risk</div>
+          Major surgery · immobile · cancer · hip/knee replace<br>
+          → LMWH + TED stocking
+        </div>
+      </div>
+      <table class="mt mt-sm">
+        <thead><tr><th>Agent</th><th>Dose</th><th>Timing</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--accent)">Enoxaparin (Clexane)</td><td class="mono">40 mg SC q24h</td><td>12h pre-op หรือ 12h post-op</td></tr>
+          <tr><td style="color:var(--info)">Fondaparinux</td><td class="mono">2.5 mg SC q24h</td><td>6–8h post-op (orthopedic)</td></tr>
+          <tr><td style="color:var(--warn)">UFH</td><td class="mono">5,000 IU SC q8-12h</td><td>2h pre-op</td></tr>
+          <tr><td style="color:var(--muted)">IPC Device</td><td>—</td><td>ขณะอยู่บนเตียง</td></tr>
+          <tr><td style="color:var(--muted)">TED Stocking</td><td>Knee-high</td><td>Pre-op → Post-op</td></tr>
+        </tbody>
+      </table>
+      <div class="alert alert-r" style="font-size:11px;margin-top:8px">
+        <strong style="color:var(--danger)">Suspected PE — Wells Score:</strong><br>
+        ≥5 = High probability → CTPA ทันที<br>
+        &lt;5 = Low/Moderate → D-dimer ก่อน
+      </div>
+      <div class="ref"><i class="fas fa-book"></i>Ref: ACCP Antithrombotic Guidelines 10th Ed. / Caprini Score</div>
+    </div>
+  </div>
+
+  <!-- COMMON SURGICAL CONDITIONS -->
+  <div class="card card-r">
+    <button class="acc-btn" onclick="ta(this)"><span><i class="fas fa-stethoscope" style="color:var(--danger);margin-right:6px"></i>Common Surgical Emergencies — Quick Management</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body">
+      <table class="mt mt-sm">
+        <thead><tr><th>Condition</th><th>Key Finding</th><th>Immediate Action</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--danger)">Tension Pneumo</td><td>Hypotension + absent breath sounds + tracheal deviation</td><td>Needle decompression 2nd ICS MCL → ICD</td></tr>
+          <tr><td style="color:var(--danger)">Cardiac Tamponade</td><td>Beck's Triad: JVD + muffled heart sounds + hypotension</td><td>Pericardiocentesis / OR</td></tr>
+          <tr><td style="color:var(--warn)">Bowel obstruction</td><td>Vomiting, distension, colicky pain, no flatus</td><td>NPO, NGT, IV fluid, CT scan, surgical consult</td></tr>
+          <tr><td style="color:var(--warn)">Perforated peptic ulcer</td><td>Sudden severe epigastric pain, rigidity, free air CXR</td><td>NPO, NGT, Abx, emergency laparotomy</td></tr>
+          <tr><td style="color:var(--info)">Acute appendicitis</td><td>Alvarado score ≥7, RLQ tenderness, fever</td><td>Appendectomy (open/laparoscopic)</td></tr>
+          <tr><td style="color:var(--accent)">Cholangitis (Charcot's Triad)</td><td>Fever + jaundice + RUQ pain</td><td>Abx, ERCP/PTC, sepsis protocol</td></tr>
+          <tr><td style="color:var(--purple)">Aortic dissection</td><td>Tearing chest/back pain, BP difference arms</td><td>Labetalol, urgent CT aortography, vascular surgery</td></tr>
+          <tr><td style="color:var(--danger)">Necrotizing fasciitis</td><td>Severe pain out of proportion, skin changes</td><td>Emergency surgical debridement + Abx ด่วน</td></tr>
+        </tbody>
+      </table>
+      <div class="ref"><i class="fas fa-book"></i>Ref: ATLS / Bailey & Love's / Sabiston / Thai Surgery Guidelines</div>
+    </div>
+  </div>
+
+  <!-- FORMULAS CHEATSHEET -->
+  <div class="card card-c">
+    <button class="acc-btn" onclick="ta(this)"><span><i class="fas fa-square-root-variable" style="color:var(--cyan);margin-right:6px"></i>Clinical Formulas Cheatsheet</span><i class="fas fa-chevron-down chev"></i></button>
+    <div class="acc-body">
+      <div style="display:grid;gap:8px">
+        <div style="background:var(--card2);border-radius:8px;padding:9px">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:3px">BMI</div>
+          <div class="mono" style="font-size:13px;color:var(--accent)">Weight(kg) / Height(m)²</div>
+          <div style="font-size:10px;color:var(--muted);margin-top:2px">Normal 18.5–24.9 · Obese ≥30 · Morbid Obese ≥40</div>
+        </div>
+        <div style="background:var(--card2);border-radius:8px;padding:9px">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:3px">Ideal Body Weight (IBW) — Devine Formula</div>
+          <div class="mono" style="font-size:12px;color:var(--accent)">Male: 50 + 2.3×(Height in inches – 60)</div>
+          <div class="mono" style="font-size:12px;color:var(--accent)">Female: 45.5 + 2.3×(Height in inches – 60)</div>
+        </div>
+        <div style="background:var(--card2);border-radius:8px;padding:9px">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:3px">CrCl — Cockcroft-Gault</div>
+          <div class="mono" style="font-size:12px;color:var(--info)">(140–age) × Weight / (72 × Cr) [×0.85 female]</div>
+        </div>
+        <div style="background:var(--card2);border-radius:8px;padding:9px">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:3px">Sodium Correction (Hyponatremia)</div>
+          <div class="mono" style="font-size:12px;color:var(--warn)">Deficit = 0.6 × BW × (Target Na – Current Na)</div>
+          <div style="font-size:10px;color:var(--muted);margin-top:2px">Correct ≤ 0.5 mEq/L/hr · ≤ 8–10 mEq/L per 24h (ป้องกัน ODS)</div>
+        </div>
+        <div style="background:var(--card2);border-radius:8px;padding:9px">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:3px">Corrected Calcium (Hypoalbuminemia)</div>
+          <div class="mono" style="font-size:12px;color:var(--purple)">Corrected Ca = Measured Ca + 0.8 × (4 – Albumin)</div>
+        </div>
+        <div style="background:var(--card2);border-radius:8px;padding:9px">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:3px">Osmolality (Serum)</div>
+          <div class="mono" style="font-size:12px;color:var(--cyan)">2×Na + Glucose/18 + BUN/2.8 · Normal: 280–295</div>
+        </div>
+        <div style="background:var(--card2);border-radius:8px;padding:9px">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:3px">Corrected QTc (Bazett's Formula)</div>
+          <div class="mono" style="font-size:12px;color:var(--pink)">QTc = QT / √RR interval</div>
+          <div style="font-size:10px;color:var(--muted);margin-top:2px">Prolonged &gt; 450ms (Male) / &gt; 470ms (Female)</div>
+        </div>
+      </div>
+      <div class="ref"><i class="fas fa-book"></i>Ref: Harrison's 21st Ed. / UpToDate / Tarascon Pocket Pharmacopoeia</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ BOTTOM NAV ═══ -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="showSec('s1',this)"><i class="fas fa-bolt"></i><span>Trauma</span></button>
+  <button class="nav-btn" onclick="showSec('s2',this)"><i class="fas fa-droplet"></i><span>Fluids</span></button>
+  <button class="nav-btn" onclick="showSec('s3',this)"><i class="fas fa-clipboard-list"></i><span>Pre/Post</span></button>
+  <button class="nav-btn" onclick="showSec('s4',this)"><i class="fas fa-syringe"></i><span>Drugs</span></button>
+  <button class="nav-btn" onclick="showSec('s5',this)"><i class="fas fa-bandage"></i><span>Wound</span></button>
+  <button class="nav-btn" onclick="showSec('s6',this)"><i class="fas fa-heart-pulse"></i><span>ICU</span></button>
+  <button class="nav-btn" onclick="showSec('s7',this)"><i class="fas fa-bolt"></i><span>Quick Ref</span></button>
+</nav>
+
+<script>
+// ─── NAV ────────────────────────────────────────────────────────────
+function showSec(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ─── ACCORDION ──────────────────────────────────────────────────────
+function ta(btn){
+  btn.classList.toggle('open');
+  btn.nextElementSibling.classList.toggle('open');
+}
+
+// ─── GCS ────────────────────────────────────────────────────────────
+function calcGCS(){
+  const e=+document.getElementById('gcs-e').value,
+        v=+document.getElementById('gcs-v').value,
+        m=+document.getElementById('gcs-m').value,
+        t=e+v+m;
+  document.getElementById('gcs-total').textContent=t;
+  const ring=document.getElementById('gcs-ring'),
+        interp=document.getElementById('gcs-interp'),
+        detail=document.getElementById('gcs-detail'),
+        intub=document.getElementById('gcs-intubate');
+  ring.className='sr';
+  intub.style.display='none';
+  if(t>=13){ring.classList.add('mild');interp.style.color='var(--accent)';interp.textContent='Mild Head Injury';detail.textContent='GCS 13–15 · Monitor, reassess frequently, CT if deterioration';}
+  else if(t>=9){ring.classList.add('mod');interp.style.color='var(--warn)';interp.textContent='Moderate Head Injury';detail.textContent='GCS 9–12 · CT ทันที, Neurosurgery consult, ICU admission';}
+  else{ring.classList.add('sev');interp.style.color='var(--danger)';interp.textContent='Severe Head Injury';detail.textContent='GCS 3–8 · Immediate CT, Neurosurgery, Consider ICP monitoring';intub.style.display='block';}
+}
+
+// ─── RTS ────────────────────────────────────────────────────────────
+function calcRTS(){
+  const g=+document.getElementById('rts-gcs').value,
+        s=+document.getElementById('rts-sbp').value,
+        r=+document.getElementById('rts-rr').value,
+        rts=+(0.9368*g+0.7326*s+0.2908*r).toFixed(1);
+  document.getElementById('rts-score').textContent=rts;
+  const ring=document.getElementById('rts-ring');
+  const interp=document.getElementById('rts-interp'),detail=document.getElementById('rts-detail');
+  ring.className='sr';
+  if(rts>=11){ring.classList.add('mild');interp.style.color='var(--accent)';interp.textContent='Minor injury';detail.textContent='RTS ≥11 · Survival ~99%';}
+  else if(rts>=7){ring.classList.add('mod');interp.style.color='var(--warn)';interp.textContent='Moderate–Serious';detail.textContent='RTS 7–10 · Survival ~70–95% · Urgent evaluation';}
+  else{ring.classList.add('sev');interp.style.color='var(--danger)';interp.textContent='🚨 Critical';detail.textContent='RTS < 7 · High mortality · Immediate resuscitation';}
+}
+
+// ─── ALVARADO ───────────────────────────────────────────────────────
+function calcAlv(){
+  const w={'alv-1':1,'alv-2':1,'alv-3':1,'alv-4':2,'alv-5':1,'alv-6':1,'alv-7':2,'alv-8':1};
+  let t=0;
+  for(const[id,v] of Object.entries(w)){if(document.getElementById(id).checked)t+=v;}
+  document.getElementById('alv-total').textContent=t;
+  const ring=document.getElementById('alv-ring'),interp=document.getElementById('alv-interp'),action=document.getElementById('alv-action');
+  ring.className='sr';
+  if(t<=3){ring.classList.add('mild');interp.style.color='var(--accent)';interp.textContent='Unlikely appendicitis';action.textContent='Score 0–3 · Discharge with follow-up. Reassess if worsens.';}
+  else if(t<=6){ring.classList.add('mod');interp.style.color='var(--warn)';interp.textContent='Possible appendicitis';action.textContent='Score 4–6 · Observe, serial exams, USS/CT abdomen';}
+  else if(t<=8){ring.classList.add('sev');interp.style.color='var(--danger)';interp.textContent='Probable appendicitis';action.textContent='Score 7–8 · Urgent surgical consult. CT/USS ยืนยัน';}
+  else{ring.classList.add('sev');interp.style.color='var(--danger)';interp.textContent='🚨 Appendicitis highly likely';action.textContent='Score 9–10 · Emergency appendectomy without further delay';}
+}
+
+// ─── MAINTENANCE FLUID ──────────────────────────────────────────────
+function calcMF(){
+  const w=+document.getElementById('mf-wt').value;
+  if(!w||w<=0){document.getElementById('mf-result').style.display='none';return;}
+  let total=0,formula='';
+  if(w<=10){total=100*w;formula=`${w}kg × 100 = ${total} ml/day`;}
+  else if(w<=20){total=1000+50*(w-10);formula=`(10×100) + (${w-10}×50) = ${total} ml/day`;}
+  else{total=1500+20*(w-20);formula=`(10×100) + (10×50) + (${w-20}×20) = ${total} ml/day`;}
+  const hr=(total/24).toFixed(0);
+  document.getElementById('mf-hr').textContent=hr+' ml/hr';
+  document.getElementById('mf-day').textContent=total+' ml';
+  document.getElementById('mf-formula').textContent='การคำนวณ: '+formula;
+  document.getElementById('mf-result').style.display='block';
+}
+
+// ─── K+ ─────────────────────────────────────────────────────────────
+function calcK(){
+  const cur=+document.getElementById('k-cur').value,
+        tgt=+document.getElementById('k-tgt').value,
+        wt=+document.getElementById('k-wt').value,
+        el=document.getElementById('k-result');
+  if(!cur||!tgt||!wt){el.style.display='none';return;}
+  const meq=((tgt-cur)*wt*0.4).toFixed(1);
+  const mEl=document.getElementById('k-meq');
+  if(+meq<0){mEl.textContent='Target K⁺ < Current';document.getElementById('k-result').querySelector('.rb').className='rb rb-r';}
+  else{mEl.textContent=meq+' mEq';document.getElementById('k-result').querySelector('.rb').className='rb rb-y';}
+  el.style.display='block';
+}
+
+// ─── LOCAL ANESTHETIC ───────────────────────────────────────────────
+function calcLA(){
+  const wt=+document.getElementById('la-wt').value,drug=document.getElementById('la-drug').value;
+  if(!wt||wt<=0){document.getElementById('la-result').style.display='none';return;}
+  const d={lid1p:{r:4.5,c:10},lid2p:{r:4.5,c:20},lid1e:{r:7,c:10},lid2e:{r:7,c:20},bup5p:{r:2,c:5},bup5e:{r:3,c:5},rop5:{r:3,c:5},rop75:{r:3,c:7.5}};
+  const {r,c}=d[drug];
+  document.getElementById('la-mg').textContent=(r*wt).toFixed(1)+' mg';
+  document.getElementById('la-ml').textContent=((r*wt)/c).toFixed(1)+' ml';
+  document.getElementById('la-result').style.display='block';
+}
+
+// ─── VENTILATOR ─────────────────────────────────────────────────────
+function calcVent(){
+  const wt=+document.getElementById('vent-wt').value;
+  if(!wt){document.getElementById('vent-result').style.display='none';return;}
+  const tvLow=(6*wt).toFixed(0),tvHigh=(8*wt).toFixed(0),mv=(7*wt*12/1000).toFixed(1);
+  document.getElementById('vent-tv').textContent=`${tvLow}–${tvHigh} ml`;
+  document.getElementById('vent-mv').textContent=mv+' L/min';
+  document.getElementById('vent-result').style.display='block';
+}
+
+// ─── DRIP CALCULATOR ────────────────────────────────────────────────
+function calcDrip(){
+  const wt=+document.getElementById('drip-wt').value;
+  if(!wt){document.getElementById('drip-result').style.display='none';return;}
+  const drugs=[
+    {name:'Norepinephrine',conc:4000/50,low:0.1,mid:0.3,unit:'mcg/kg/min',color:'var(--danger)'},
+    {name:'Dobutamine',conc:250000/50,low:5,mid:10,unit:'mcg/kg/min',color:'var(--info)'},
+    {name:'Dopamine',conc:400000/250,low:5,mid:10,unit:'mcg/kg/min',color:'var(--warn)'},
+    {name:'Propofol (1%)',conc:10,low:1,mid:2,unit:'mg/kg/hr',color:'var(--purple)'},
+  ];
+  let html=`<thead><tr><th>Drug</th><th>Low dose<br><span class='mono' style='font-size:9px'>ml/hr</span></th><th>Mid dose<br><span class='mono' style='font-size:9px'>ml/hr</span></th></tr></thead><tbody>`;
+  drugs.forEach(d=>{
+    let lowMl,midMl;
+    if(d.unit==='mcg/kg/min'){lowMl=(d.low*wt*60/d.conc).toFixed(1);midMl=(d.mid*wt*60/d.conc).toFixed(1);}
+    else{lowMl=(d.low*wt/d.conc).toFixed(1);midMl=(d.mid*wt/d.conc).toFixed(1);}
+    html+=`<tr><td style="color:${d.color};font-weight:700">${d.name}</td><td class="mono">${lowMl}</td><td class="mono">${midMl}</td></tr>`;
+  });
+  html+=`</tbody>`;
+  document.getElementById('drip-table').innerHTML=html;
+  document.getElementById('drip-result').style.display='block';
+}
+
+// ─── INIT ────────────────────────────────────────────────────────────
+calcGCS(); calcAlv(); calcRTS();
+</script>
+</body>
+</html>
